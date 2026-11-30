@@ -27,7 +27,40 @@ await page.getByRole('button',{name:'Assigned to',exact:true}).click();await pag
  assert.deepEqual(await taskDescription.locator('li strong').allTextContents(), ['Pick the first priority','Assign an owner']);
  await page.getByRole('button',{name:'Cancel',exact:true}).click();
 await page.getByRole('button',{name:'Activity',exact:true}).last().click();await page.getByText('See changes').first().waitFor();await page.getByRole('button',{name:'Close details'}).click();
- await page.getByRole('button',{name:'Goals',exact:true}).click();await page.getByRole('button',{name:'Add goal',exact:true}).first().click();await page.getByLabel('Title',{exact:true}).fill('Build a dependable team rhythm');await page.locator('select[name=type]').selectOption('quarter');await page.getByLabel('Quarter',{exact:true}).fill('2026-Q4');await page.getByRole('button',{name:'Save goal',exact:true}).click();await page.locator('#editor').waitFor({state:'hidden'});
+ await page.getByRole('button',{name:'Goals',exact:true}).click();
+ await page.locator('#period-anchor').fill('2026-11-30');
+ await page.getByRole('button',{name:'Quarter',exact:true}).click();
+ await page.getByRole('button',{name:'Add goal',exact:true}).first().click();
+ await page.getByLabel('Title',{exact:true}).fill('Build a dependable team rhythm');
+ const goalResponse = page.waitForResponse(response => response.request().method() === 'POST' && response.url().endsWith('action=mutate'));
+ await page.getByRole('button',{name:'Save goal',exact:true}).click();
+ const savedGoals = (await (await goalResponse).json()).state.goals;
+ assert.equal(savedGoals[0].type,'quarter','Adding from the quarter view should save a quarterly goal');
+ await page.getByRole('button',{name:/Build a dependable team rhythm/}).waitFor();
+
+ await page.getByRole('button',{name:'Add goal',exact:true}).first().click();
+ await page.getByLabel('Title',{exact:true}).fill('Prepare next month');
+ await page.getByRole('combobox',{name:'Goal period',exact:true}).selectOption('month');
+ await page.getByLabel('Month',{exact:true}).fill('2026-12');
+ await page.getByRole('button',{name:'Save goal',exact:true}).click();
+ await page.getByRole('button',{name:/Prepare next month/}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'Month',exact:true}).getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#period-anchor').inputValue(),'2026-12-01');
+ await page.getByRole('button',{name:'Week',exact:true}).click();
+ await page.getByRole('button',{name:'Add goal',exact:true}).first().click();
+ assert.equal(await page.getByRole('combobox',{name:'Goal period',exact:true}).inputValue(),'week');
+ assert.equal(await page.getByLabel('Week starting Monday',{exact:true}).inputValue(),'2026-11-30');
+ await page.getByLabel('Title',{exact:true}).fill('Close the first weekly milestone');
+ await page.getByRole('button',{name:'Save goal',exact:true}).click();
+ await page.getByRole('button',{name:/Close the first weekly milestone/}).waitFor();
+ await page.reload();
+ await page.getByRole('button',{name:'Goals',exact:true}).click();
+ await page.locator('#period-anchor').fill('2026-12-01');
+ await page.getByRole('button',{name:/Build a dependable team rhythm/}).waitFor();
+ await page.getByRole('button',{name:/Prepare next month/}).waitFor();
+ await page.getByRole('button',{name:/Close the first weekly milestone/}).waitFor();
+
+
  await page.getByRole('button',{name:'Roadmap',exact:true}).click();assert.equal(await page.locator('[data-mile]').count(),5);await page.getByRole('button',{name:'Edit',exact:true}).first().click();await page.getByLabel('Title',{exact:true}).fill('Find our direction');await page.getByLabel('Description',{exact:true}).fill('Agree the outcomes we want, the people we serve and our first priorities.');await page.getByRole('button',{name:'Save step'}).click();await page.locator('#editor').waitFor({state:'hidden'});await page.locator('[data-inline-field=title]').first().dblclick();await page.getByRole('textbox',{name:'Step title',exact:true}).fill('Our shared direction');await page.getByRole('textbox',{name:'Step title',exact:true}).press('Enter');await page.getByText('Our shared direction',{exact:true}).waitFor();await page.reload();await page.getByRole('button',{name:'Roadmap',exact:true}).click();await page.getByText('Our shared direction',{exact:true}).waitFor();
  const roadmapDescription = page.locator('[data-inline-field=description]').first();
  await roadmapDescription.dblclick();

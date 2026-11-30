@@ -29,6 +29,27 @@ function content(){if(view==='board')return board();if(view==='goals')return goa
 function taskCard(t){return `<article class="task-card ${selected?.id===t.id?'selected':''}" data-task="${t.id}" draggable="${!archived}" tabindex="0" role="button" aria-label="Open task: ${e(t.title)}"><div class="card-top"><span class="task-reference">TAB-${data.state.tasks.findIndex(r=>r.id===t.id)+1}</span>${t.blocked?'<span class="pill blocked">Blocked</span>':''}</div><h3>${e(t.title)}</h3>${t.description?`<p class="task-preview">${e(t.description)}</p>`:''}${t.goalId?`<span class="linked-label">${icon('goals')}${e(linked('goals',t.goalId)?.title||'Linked goal')}</span>`:''}<footer><span class="task-date ${t.dueDate&&t.dueDate<today()&&t.stage!=='done'?'overdue':''}">${t.dueDate?niceDate(t.dueDate):'No due date'}</span>${avatar(t.assignee)}</footer></article>`;}
 function board(){const rows=data.state.tasks.filter(t=>!!t.archived===archived&&(!person||t.assignee===person)&&(!query||(t.title+' '+t.description).toLowerCase().includes(query.toLowerCase())));return heading("Where we are at right now",'One team. Every owner. Nothing lost between boards.',addButton('Add task','tasks'))+`<div class="board-summary"><span><strong>${rows.filter(t=>t.stage!=='done').length}</strong> open</span><span><i class="dot review"></i><strong>${rows.filter(t=>t.stage==='review').length}</strong> in review</span><span><i class="dot done"></i><strong>${rows.filter(t=>t.stage==='done').length}</strong> done</span><span class="summary-note">${data.me.role==='admin'?'You can approve reviewed work.':'Move finished work to Review for admin approval.'}</span></div><div class="filters">${people.markup('filter',person,'Filter by person')}<div class="filter-tools"><label class="search">${icon('search')}<input type="search" id="task-search" value="${e(query)}" placeholder="Find a task" aria-label="Find a task"></label><label class="sr-only" for="stage-filter">Filter task status</label><select id="stage-filter"><option value="">All statuses</option>${Object.entries(stageNames).map(([v,n])=>`<option value="${v}" ${stageFilter===v?'selected':''}>${n}</option>`).join('')}</select><button class="text-action" data-archived aria-pressed="${archived}">${archived?'Show active':'Archived'}</button></div></div><div class="kanban">${Object.entries(stageNames).filter(([s])=>!stageFilter||s===stageFilter).map(([s,label])=>{const tasks=rows.filter(t=>t.stage===s);return `<section class="lane" data-stage="${s}" aria-label="${label}"><header><h2><i class="dot ${s}"></i>${label}<span>${tasks.length}</span></h2>${!archived&&s!=='done'?`<button class="icon-button" data-new="tasks" data-stage-new="${s}" aria-label="Add task to ${label}">${icon('plus')}</button>`:''}</header><div class="lane-cards">${tasks.map(taskCard).join('')||`<div class="lane-empty">${s==='done'?'Approved work lands here.':'A little room for what’s next.'}</div>`}</div></section>`;}).join('')}</div>`;}
 function periodFor(type){const d=new Date(anchor+'T12:00:00Z'),y=d.getUTCFullYear(),m=d.getUTCMonth()+1;if(type==='quarter')return y+'-Q'+Math.ceil(m/3);if(type==='month')return anchor.slice(0,7);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10);}
+function revealSavedGoal(id) {
+    const goal = linked('goals', id);
+    if (!goal || view !== 'goals') return;
+    const changesType = periodMode !== 'overview' && periodMode !== goal.type;
+    const changesPeriod = periodFor(goal.type) !== goal.period;
+    if (changesType) periodMode = goal.type;
+    if (changesPeriod) {
+        if (goal.type === 'week') anchor = goal.period;
+        else if (goal.type === 'month') anchor = goal.period + '-01';
+        else {
+            const month = String((Number(goal.period.at(-1)) - 1) * 3 + 1).padStart(2, '0');
+            anchor = goal.period.slice(0, 4) + '-' + month + '-01';
+        }
+    }
+    if (archived || changesType || changesPeriod) {
+        archived = false;
+        render();
+    }
+    if (!selected) document.querySelector(`.goal-row[data-id="${id}"]`)?.focus();
+}
+
 function periodLabel(type){const p=periodFor(type);return type==='quarter'?p.replace('-',' '):type==='week'?'Week of '+niceDate(p):new Date(p+'-01T12:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric'});}
 function goals(){const types=periodMode==='overview'?['quarter','month','week']:[periodMode];return heading("What we’re trying to achieve",'Quarterly direction. Monthly focus. Weekly steps.',addButton('Add goal','goals'))+`<div class="goal-toolbar"><button class="text-action" data-archived aria-pressed="${archived}">${archived?'Show active':'Archived goals'}</button><div class="segments" aria-label="Goal period">${['overview','quarter','month','week'].map(v=>`<button data-period="${v}" aria-pressed="${periodMode===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><div class="period-navigation"><button class="icon-button reverse" data-period-shift="-1" aria-label="Previous period">${icon('chevron')}</button><label><span class="sr-only">Date within goal period</span><input id="period-anchor" type="date" value="${anchor}"></label><button class="icon-button" data-period-shift="1" aria-label="Next period">${icon('chevron')}</button></div></div>${types.map(type=>{const rows=data.state.goals.filter(g=>!!g.archived===archived).filter(g=>g.type===type&&g.period===periodFor(type));return `<section class="surface goal-section"><header><div><h2>${{quarter:'Quarterly',month:'Monthly',week:'Weekly'}[type]} goals</h2><span>${periodLabel(type)}</span></div><button class="text-action" data-new="goals" data-type-new="${type}">${icon('plus')}Add goal</button></header>${rows.length?rows.map(g=>`<button class="goal-row" data-open="goals" data-id="${g.id}"><span class="goal-status ${g.status}">${g.status==='done'?icon('check'):'<i></i>'}</span><span><strong>${e(g.title)}</strong>${g.parentId?`<small>${e(linked('goals',g.parentId)?.title||'Linked goal')}</small>`:''}</span><span class="pill ${g.status}">${{todo:'To do',progress:'In progress',done:'Done'}[g.status]}</span>${icon('chevron')}</button>`).join(''):'<p class="empty">No goals here yet. Give this period a little direction.</p>'}</section>`;}).join('')}`;}
 const collapsedRoadmapSections = new Set();
@@ -168,7 +189,9 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  if(b.hasAttribute('data-new-section'))return showSectionEditor();
  if(b.hasAttribute('data-rename-section'))return showSectionEditor(b.dataset.renameSection);
  if(b.hasAttribute('data-section-toggle'))return toggleRoadmapSection(b,b.getAttribute('aria-expanded')==='false');
- if(b.hasAttribute('data-new')){const d={};if(b.dataset.sectionNew){d.sectionId=b.dataset.sectionNew;d.roadmapKind=b.dataset.roadmapKind;}if(b.dataset.stageNew)d.stage=b.dataset.stageNew;if(b.dataset.typeNew)d.type=b.dataset.typeNew;if(b.dataset.parent){d.parentId=b.dataset.parent;const p=linked('goals',d.parentId);if(d.type==='month')d.period=p.period.slice(0,4)+'-'+String((Number(p.period.at(-1))-1)*3+1).padStart(2,'0');else d.period=firstMonday(p.period);}
+ if(b.hasAttribute('data-new')){
+ const d={};
+ if(b.dataset.new==='goals'&&periodMode!=='overview')d.type=periodMode;if(b.dataset.sectionNew){d.sectionId=b.dataset.sectionNew;d.roadmapKind=b.dataset.roadmapKind;}if(b.dataset.stageNew)d.stage=b.dataset.stageNew;if(b.dataset.typeNew)d.type=b.dataset.typeNew;if(b.dataset.parent){d.parentId=b.dataset.parent;const p=linked('goals',d.parentId);if(d.type==='month')d.period=p.period.slice(0,4)+'-'+String((Number(p.period.at(-1))-1)*3+1).padStart(2,'0');else d.period=firstMonday(p.period);}
  if(b.dataset.link)d[b.dataset.linkKind==='goals'?'goalId':'milestoneId']=b.dataset.link;showEditor(b.dataset.new,'',d);return;}
  if(b.hasAttribute('data-edit'))return showEditor(b.dataset.edit,b.dataset.id);
  if(b.hasAttribute('data-open'))return await openItem(b.dataset.open,b.dataset.id);
@@ -233,7 +256,8 @@ document.addEventListener('submit',async ev=>{const f=ev.target;if(!['item-form'
  if (result.roadmapItemId && !selected) {
     document.querySelector(`[data-mile="${result.roadmapItemId}"] [data-inline-field="title"]`)?.focus({preventScroll: Boolean(args.id)});
  }
- say('Saved to Tab');if(selected)renderPanel();});});
+ if (result.savedGoalId) revealSavedGoal(result.savedGoalId);
+ say(result.savedGoalId?'Goal saved':'Saved to Tab');});});
 editor.addEventListener('close',()=>{lastFocus?.isConnected&&lastFocus.focus({preventScroll:true});});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&selected&&!editor.open){ev.preventDefault();closePanel();}const card=ev.target.closest('[data-task]');if(card&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();openItem('tasks',card.dataset.task).catch(err=>say(err.message,true));}});
 document.addEventListener('click',ev=>{if(ev.target.closest('button'))return;const card=ev.target.closest('[data-task]');if(card)openItem('tasks',card.dataset.task).catch(err=>say(err.message,true));});
