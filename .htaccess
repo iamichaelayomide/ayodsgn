@@ -7,6 +7,13 @@ RewriteCond %{HTTP_HOST} ^life\.ayodsgn\.com$ [NC]
 RewriteRule ^\.well-known/oauth-authorization-server$ api/planner/discovery.php?type=server [L]
 RewriteCond %{HTTP:Authorization} ^(.*)$
 RewriteRule ^api/planner/ - [E=HTTP_AUTHORIZATION:%1]
+# Tab assistant OAuth discovery and bearer authentication.
+RewriteCond %{HTTP_HOST} ^tab\.ayodsgn\.com$ [NC]
+RewriteRule ^\.well-known/oauth-protected-resource(?:/api/tab/assistant/?)?$ api/tab/assistant/index.php?action=resource [L]
+RewriteCond %{HTTP_HOST} ^tab\.ayodsgn\.com$ [NC]
+RewriteRule ^\.well-known/oauth-authorization-server$ api/tab/assistant/index.php?action=metadata [L]
+RewriteCond %{HTTP:Authorization} ^(.*)$
+RewriteRule ^api/tab/assistant/ - [E=HTTP_AUTHORIZATION:%1]
 # Tab shares only the locally vendored editor assets with Life.
 # The personal workspace and its API stay blocked on the Tab host.
 RewriteCond %{HTTP_HOST} ^tab\.ayodsgn\.com$ [NC]

@@ -58,9 +58,21 @@ final class TabTeam {
     private function owner(string $email):string {if($email==='')return '';foreach($this->members() as $m)if($m['email']===$email&&$m['status']!=='removed')return $email;throw new LifeError('Choose a team member.');}
     private function link(array $s,string $kind,string $id):string {if($id==='')return ''; $i=$this->index($s[$kind],$id);if($s[$kind][$i]['archived']??false)throw new LifeError('Choose an active linked item.');return $id;}
     private function date(mixed $v):string {$v=LifeStore::text($v??'',10);if($v==='')return ''; $d=DateTimeImmutable::createFromFormat('!Y-m-d',$v);if(!$d||$d->format('Y-m-d')!==$v)throw new LifeError('Choose a valid date.');return $v;}
-    public function mutate(int $account,int $version,string $action,array $a):array {
+    public function mutate(int $account,int $version,string $action,array $a,?array $assistantRequest=null):array {
         $this->db->beginTransaction();try {
-            $me=$this->member($account);$snapshot=$this->row();if($snapshot['version']!==$version)throw new LifeError('Someone updated Tab. Your draft is kept; refresh before saving again.',409);$s=$snapshot['state'];$id=LifeStore::text($a['id']??'',254);$title='';$changes=[];$extra=[];
+            $me=$this->member($account);
+            if ($assistantRequest) {
+                $receipt=$this->db->prepare('SELECT fingerprint,result_json FROM tab_oauth_receipt WHERE grant_id=? AND request_id=?');
+                $receipt->execute([$assistantRequest['grantId'],$assistantRequest['requestId']]);
+                if ($previous=$receipt->fetch(PDO::FETCH_ASSOC)) {
+                    if (!hash_equals($previous['fingerprint'],$assistantRequest['fingerprint'])) {
+                        throw new LifeError('This request ID was used for a different change.',409);
+                    }
+                    $this->db->commit();
+                    return ['assistantResult'=>json_decode($previous['result_json'],true,32,JSON_THROW_ON_ERROR)];
+                }
+            }
+            $snapshot=$this->row();if($snapshot['version']!==$version)throw new LifeError('Someone updated Tab. Your draft is kept; refresh before saving again.',409);$s=$snapshot['state'];$id=LifeStore::text($a['id']??'',254);$title='';$changes=[];$extra=[];
             if(str_starts_with($action,'member.')){
                 if($me['role']!=='admin')throw new LifeError('Only admins manage membership.',403);$email=LifeAccounts::email($a['email']??'');$title=$email;$id=$email;
                 $q=$this->db->prepare('SELECT * FROM tab_member WHERE workspace=? AND email=?');$q->execute([$this->workspace,$email]);$m=$q->fetch(PDO::FETCH_ASSOC);
@@ -160,7 +172,18 @@ final class TabTeam {
                 }
                 $s[$kind][$i]=$new;$id=$new['id'];$title=$new['title']?:'Untitled milestone';foreach($new as $field=>$value)if(!in_array($field,['updatedAt','createdAt'],true)&&($old[$field]??null)!==$value)$changes[$field]=[$old[$field]??null,$value];
             }
-            $this->commit($snapshot,$s,$me,$action,$id,$title,$changes);$this->db->commit();return $this->read($account)+$extra;
+            $this->commit($snapshot,$s,$me,$action,$id,$title,$changes);
+            if ($assistantRequest) {
+                $saved=['saved'=>true,'id'=>$id,'title'=>$title,'version'=>$version+1,'operation'=>$action];
+                $saved['item']=array_intersect_key($new,array_flip(['type','period','stage','dueDate','assignee','status','blocked']));
+                $this->db->prepare('INSERT INTO tab_oauth_receipt VALUES (?,?,?,?)')->execute([
+                    $assistantRequest['grantId'],$assistantRequest['requestId'],$assistantRequest['fingerprint'],
+                    json_encode($saved,JSON_THROW_ON_ERROR)
+                ]);
+                $this->db->commit();
+                return ['assistantResult'=>$saved];
+            }
+            $this->db->commit();return $this->read($account)+$extra;
         }catch(Throwable $e){if($this->db->inTransaction())$this->db->rollBack();throw $e;}
     }
     public function issueBridge(int $account,string $state,bool $verified):string {if(!preg_match('/^[a-f0-9]{64}$/D',$state))throw new LifeError('Start sign-in from Tab.',403);$token=bin2hex(random_bytes(32));$this->db->prepare('DELETE FROM tab_bridge WHERE expires<?')->execute([time()]);$this->db->prepare('INSERT INTO tab_bridge VALUES (?,?,?,?,?)')->execute([hash('sha256',$token),hash('sha256',$state),$account,$verified?1:0,time()+120]);return $token;}
