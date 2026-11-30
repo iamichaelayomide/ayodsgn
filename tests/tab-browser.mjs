@@ -1,10 +1,10 @@
-import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {tmpdir} from 'node:os';
+import http from 'node:http';import {createHash} from 'node:crypto';import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {tmpdir} from 'node:os';
 if(!process.env.TAB_PHP_RUNTIME||!process.env.TAB_BROWSER_RUNTIME)throw Error('Set TAB_PHP_RUNTIME and TAB_BROWSER_RUNTIME to package directories providing @php-wasm/node and playwright.');const phpRequire=createRequire(path.resolve(process.env.TAB_PHP_RUNTIME,'package.json')),browserRequire=createRequire(path.resolve(process.env.TAB_BROWSER_RUNTIME,'package.json'));const {PHP}=await import(phpRequire.resolve('@php-wasm/universal'));const {loadNodeRuntime}=await import(phpRequire.resolve('@php-wasm/node'));const playwrightModule=await import(browserRequire.resolve('playwright'));const {chromium}=playwrightModule.default||playwrightModule;
 const root=process.cwd(),out=process.env.TAB_TEST_OUTPUT||path.join(tmpdir(),'tab-browser-check'),php=new PHP(await loadNodeRuntime('8.3',{emscriptenOptions:{processId:process.pid}}));
 await fs.mkdir(out,{recursive:true});
-for(const d of ['/app','/app/api','/app/api/life','/app/api/tab','/app/tab','/private'])php.mkdir(d);for(const dir of ['api/life','api/tab','tab'])for(const name of await fs.readdir(root+'/'+dir))if(/\.(php|sql)$/.test(name))php.writeFile('/app/'+dir+'/'+name,await fs.readFile(root+'/'+dir+'/'+name));php.writeFile('/private/life-config.php',"<?php return ['dsn'=>'sqlite:/private/tab.sqlite','setup_token_hash'=>'test'];");
+for(const d of ['/app','/app/api','/app/api/life','/app/api/tab','/app/api/tab/assistant','/app/api/planner','/app/tab','/private'])php.mkdir(d);for(const dir of ['api/life','api/planner','api/tab','api/tab/assistant','tab'])for(const name of await fs.readdir(root+'/'+dir))if(/\.(php|sql)$/.test(name))php.writeFile('/app/'+dir+'/'+name,await fs.readFile(root+'/'+dir+'/'+name));php.writeFile('/private/life-config.php',"<?php return ['dsn'=>'sqlite:/private/tab.sqlite','setup_token_hash'=>'test'];");
 await php.run({code:`<?php require '/app/api/tab/team.php';$db=new PDO('sqlite:/private/tab.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);new LifeAccounts($db);foreach([[2,'iamichaelayomide@gmail.com','Ayo'],[3,'femo.arek@gmail.com','Femo'],[4,'arekeayomide@gmail.com','Areke']] as [$id,$email,$name])$db->prepare('INSERT INTO life_account VALUES (?,NULL,?,?,?,?)')->execute([$id,$email,$name,'Africa/Lagos',LifeStore::now()]);$t=new TabTeam($db);$t->seed();$t->join(2,'',true);$t->join(3,'',true);$d=$t->mutate(2,$t->read(2)['version'],'member.invite',['email'=>'arekeayomide@gmail.com']);$token=substr($d['invitation']['url'],strrpos($d['invitation']['url'],'=')+1);$t->join(4,$token,false);`});
-let queue=Promise.resolve();const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');const chunks=[];for await(const c of req)chunks.push(c);const body=Buffer.concat(chunks);if(u.pathname.startsWith('/api/tab/')||u.pathname==='/test-login'){queue=queue.then(async()=>{try{const result=await php.run({...(u.pathname==='/test-login'?{code:`<?php require '/app/api/tab/team.php';$db=new PDO('sqlite:/private/tab.sqlite');$team=new TabTeam($db);$account=${u.searchParams.get('member')==='1'?4:2};session_name('tabteam');session_start();$_SESSION=['account'=>$account,'identity'=>$team->identityStamp($account),'issued'=>time(),'csrf'=>'test-csrf','seen'=>time()];echo 'Signed into disposable test';`}:{scriptPath:'/app/api/tab/index.php'}),relativeUri:req.url,method:req.method,headers:req.headers,body,$_SERVER:{DOCUMENT_ROOT:'/app',REMOTE_ADDR:'127.0.0.1',CONTENT_TYPE:req.headers['content-type']||'',CONTENT_LENGTH:String(body.length)}});res.writeHead(result.httpStatusCode,result.headers);res.end(result.bytes);if(result.errors)console.error(result.errors);}catch(err){res.writeHead(500).end(String(err));}});return;}try{const filename=u.pathname==='/'?'/tab/index.php':u.pathname;let bytes=await fs.readFile(root+filename);if(filename.endsWith('.php'))bytes=Buffer.from(bytes.toString().replace(/<\?php[\s\S]*?\?>/g,''));res.writeHead(200,{'Content-Type':{'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.php':'text/html'}[path.extname(filename)]||'text/plain'});res.end(bytes);}catch{res.writeHead(404).end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
+let queue=Promise.resolve();const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');const chunks=[];for await(const c of req)chunks.push(c);const body=Buffer.concat(chunks);if(u.pathname.startsWith('/api/tab/')||u.pathname==='/test-login'){queue=queue.then(async()=>{try{const result=await php.run({...(u.pathname==='/test-login'?{code:`<?php require '/app/api/tab/team.php';$db=new PDO('sqlite:/private/tab.sqlite');$team=new TabTeam($db);$account=${u.searchParams.get('member')==='1'?4:2};session_name('tabteam');session_start();$_SESSION=['account'=>$account,'identity'=>$team->identityStamp($account),'issued'=>time(),'csrf'=>'test-csrf','seen'=>time()];echo 'Signed into disposable test';`}:{scriptPath:u.pathname==='/api/tab/assistant/'?'/app/api/tab/assistant/index.php':'/app/api/tab/index.php'}),relativeUri:req.url,method:req.method,headers:{...req.headers,host:'tab.ayodsgn.com'},body,$_SERVER:{DOCUMENT_ROOT:'/app',HTTP_HOST:'tab.ayodsgn.com',HTTP_AUTHORIZATION:req.headers.authorization||'',REMOTE_ADDR:'127.0.0.1',CONTENT_TYPE:req.headers['content-type']||'',CONTENT_LENGTH:String(body.length)}});res.writeHead(result.httpStatusCode,result.headers);res.end(result.bytes);if(result.errors)console.error(result.errors);}catch(err){res.writeHead(500).end(String(err));}});return;}try{const filename=u.pathname==='/'?'/tab/index.php':u.pathname==='/tab/connections/'?'/tab/connections/index.php':u.pathname;let bytes=await fs.readFile(root+filename);if(filename.endsWith('.php'))bytes=Buffer.from(bytes.toString().replace(/<\?php[\s\S]*?\?>/g,''));res.writeHead(200,{'Content-Type':{'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.php':'text/html'}[path.extname(filename)]||'text/plain'});res.end(bytes);}catch{res.writeHead(404).end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{})});
 try{
  const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url+'/test-login');await page.goto(url);await page.getByRole('heading',{name:'Where we are at right now'}).waitFor();
@@ -167,5 +167,68 @@ await page.getByRole('button',{name:'Close details'}).click();await page.getByRo
  await page.setViewportSize({width:1440,height:1000});await page.locator('.sidebar [data-view=members]').first().click();await page.getByRole('button',{name:'Prepare invite',exact:true}).first().click();await page.getByRole('button',{name:'Prepare invitation',exact:true}).click();await page.getByRole('heading',{name:'Invitation ready for review'}).waitFor();assert.equal(await page.getByText('Not sent',{exact:true}).count(),1);await page.getByRole('button',{name:'Close invitation preview'}).click();
  // A separate browser identity cannot approve reviewed work.
  const member=await browser.newContext(),mp=await member.newPage();await mp.goto(url+'/test-login?member=1');await mp.goto(url);await mp.locator('[data-task]').first().click();await mp.getByRole('button',{name:'Edit task',exact:true}).click();await mp.getByLabel('Title',{exact:true}).fill('Agree revised priorities');await mp.getByRole('button',{name:'Save task',exact:true}).click();await mp.locator('#editor').waitFor({state:'hidden'});assert.equal(await mp.getByRole('button',{name:'Approve as Done'}).count(),0);await mp.getByRole('button',{name:'Edit task',exact:true}).click();assert.notEqual(await mp.locator('#editor option[value=done]').getAttribute('disabled'),null);
+ const mcp = url+'/api/tab/assistant/';
+ const callback = 'https://example.com/assistant-callback';
+ const rpc = (method, params={})=>({jsonrpc:'2.0',id:1,method,params});
+ const call = (name, args={}, token='')=>context.request.post(mcp,{
+     data:rpc('tools/call',{name,arguments:args}),
+     headers:token?{Authorization:'Bearer '+token}:{},
+ });
+ const unauthenticated = await call('tab_overview');
+ assert.equal(unauthenticated.status(),401);
+ assert.match(unauthenticated.headers()['www-authenticate'],/tab.read tab.write/);
+ const oauthMetadata = await (await context.request.get(mcp+'?action=resource')).json();
+ assert.deepEqual(oauthMetadata.scopes_supported,['tab.read','tab.write','offline_access']);
+ const client = await (await context.request.post(mcp+'?action=register',{
+     data:{client_name:'Tab test assistant',redirect_uris:[callback]},
+ })).json();
+ assert.ok(client.client_id);
+ const verifier = 'x'.repeat(64);
+ const challenge = createHash('sha256').update(verifier).digest('base64url');
+ const authorize = await context.request.get(mcp+'?'+new URLSearchParams({
+     action:'authorize',client_id:client.client_id,redirect_uri:callback,response_type:'code',
+     code_challenge_method:'S256',code_challenge:challenge,scope:'tab.read tab.write offline_access',
+ }),{maxRedirects:0});
+ assert.equal(authorize.status(),302);
+ await page.route(callback+'**',route=>route.fulfill({body:'Connected Tab test callback'}));
+ await page.goto(url+authorize.headers().location);
+ await page.getByRole('heading',{name:'Connect to Tab',exact:true}).waitFor();
+ await page.getByRole('checkbox',{name:/add and update tasks and goals/}).check();
+ await page.getByRole('button',{name:'Allow',exact:true}).click();
+ await page.getByText('Connected Tab test callback').waitFor();
+ const code=new URL(page.url()).searchParams.get('code');
+ const exchange=await context.request.post(mcp+'?action=token',{
+     form:{grant_type:'authorization_code',code,client_id:client.client_id,redirect_uri:callback,code_verifier:verifier},
+ });
+ assert.equal(exchange.status(),200,await exchange.text());
+ const tokens=await exchange.json();
+ assert.match(tokens.scope,/tab.write/);
+ const run=async (name,args)=> (await (await call(name,args,tokens.access_token)).json()).result;
+ const overview=(await run('tab_overview')).structuredContent;
+ assert.equal(overview.canWrite,true);
+ assert.equal(overview.signedInAs.name,'Ayo');
+ const createTask={kind:'task',requestId:'tab-assistant-task-001',fields:{title:'Draft from ChatGPT',assignee:'me'}};
+ const savedTask=(await run('tab_save',createTask)).structuredContent;
+ assert.equal(savedTask.saved,true);
+ assert.equal((await run('tab_save',createTask)).structuredContent.id,savedTask.id);
+ const conflict=await run('tab_save',{...createTask,fields:{title:'Different task'}});
+ assert.equal(conflict.isError,true);
+ const taskList=(await run('tab_list',{collection:'tasks',query:'Draft from ChatGPT',assignee:'me'})).structuredContent;
+ assert.equal(taskList.total,1);
+ const goal=(await run('tab_save',{kind:'goal',requestId:'tab-assistant-goal-001',
+     fields:{title:'Plan the next release',type:'month',period:'2026-12'}})).structuredContent;
+ assert.equal(goal.saved,true);
+ const updated=(await run('tab_save',{kind:'task',id:savedTask.id,version:goal.version,requestId:'tab-assistant-update-001',
+     fields:{stage:'review'}})).structuredContent;
+ assert.equal(updated.item.stage,'review');
+ assert.equal((await run('tab_get',{collection:'goals',id:goal.id})).structuredContent.item.title,'Plan the next release');
+ const activity=(await run('tab_activity',{id:savedTask.id})).structuredContent;
+ assert.ok(activity.events.some(event=>event.kind==='task.save'&&event.actor_name==='Ayo'));
+ await page.goto(url);
+ await page.getByRole('link',{name:'AI connections',exact:true}).first().click();
+ await page.getByText('Tab test assistant',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Disconnect',exact:true}).click();
+ await page.getByText('Assistant disconnected.',{exact:true}).waitFor();
+ assert.equal((await call('tab_overview',{},tokens.access_token)).status(),401);
  assert.deepEqual(errors,[]);console.log('Tab editing and people-picker checks passed: real PHP persistence, assignment, approval, comments, audit, goals, roadmap, invitation preview, phone widths and member permissions.');
 }finally{await browser.close();server.close();}process.exit(0);

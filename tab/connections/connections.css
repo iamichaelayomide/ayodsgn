@@ -1,0 +1,18 @@
+.ai-connections.tab-auth { max-width: 460px; }
+.ai-connections p { overflow-wrap: anywhere; }
+.ai-connections h2 { font-size: 15px; margin: 26px 0 8px; }
+.ai-connections #connections-status:empty { display: none; }
+.ai-connections .assistant-scope {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-block: 8px;
+    color: var(--ink);
+    line-height: 1.5;
+}
+.ai-connections .assistant-scope input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--ink); }
+.ai-connections .dialog-footer { justify-content: flex-end; }
+.assistant-connection { display: flex; align-items: center; gap: 14px; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
+.assistant-connection div { min-width: 0; overflow-wrap: anywhere; }
+.assistant-connection small { display: block; color: #697483; margin-top: 4px; }
+@media (max-width: 420px) { .ai-connections.tab-auth { padding: 24px; } }
