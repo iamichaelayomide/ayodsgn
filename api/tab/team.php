@@ -142,6 +142,7 @@ final class TabTeam {
                         // Changing a parent’s period would orphan its linked children.
                         foreach($s['goals'] as $child)if(!$child['archived']&&($child['parentId']??'')===$id&&$existing&&(($old['type']??'')!==$type||($old['period']??'')!==$period))throw new LifeError('Move linked goals before changing this period.');
                         $status=$a['status']??'todo';if(!in_array($status,['todo','progress','done'],true))throw new LifeError('Choose a goal status.');$new+=['type'=>$type,'period'=>$period,'parentId'=>$parentId,'status'=>$status];
+                        $extra['savedGoalId']=$new['id'];
                     }else{
                         $icon=$a['icon']??'flag';if(!in_array($icon,self::ICONS,true))throw new LifeError('Choose an available icon.');$sectionId=LifeStore::text($a['sectionId']??($old['sectionId']??self::DEFAULT_ROADMAP_SECTION),32,true);
                         $this->index($s['roadmapSections'],$sectionId);
