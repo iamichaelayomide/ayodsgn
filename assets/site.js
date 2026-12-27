@@ -47,7 +47,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 const portfolioFaqs = [
   {
     question: "What kind of projects do you take on?",
-    answer: "I work on product design, mobile apps, SaaS dashboards, websites, landing pages, no-code builds, AI prototypes, and custom product visuals."
+    answer: "I work on product design, mobile apps, SaaS dashboards, websites, landing pages, no-code builds, AI prototypes, custom product visuals, presentations, research reports, brochures, and brand communications."
   },
   {
     question: "Can you redesign an existing website or product?",
@@ -139,6 +139,12 @@ const services = {
     title: "Custom Vector Illustration & Brand Assets",
     body: "I create custom vector illustrations, icons, empty states, onboarding visuals, hero graphics, and product visuals for apps and websites.",
     list: ["Custom icons", "Empty states", "Hero graphics"]
+  },
+  visual: {
+    number: "09",
+    title: "Visual Design & Brand Communications",
+    body: "I design presentations, research reports, brochures, and brand communications that make complex information clear and memorable.",
+    list: ["Slide decks", "Reports and brochures", "Brand communications"]
   }
 };
 
@@ -153,6 +159,7 @@ document.querySelectorAll(".services-layout").forEach((serviceLayout) => {
   const prevButton = serviceLayout.querySelector("[data-service-prev]");
   const nextButton = serviceLayout.querySelector("[data-service-next]");
   const serviceCount = serviceLayout.querySelector("[data-service-count]");
+  const detailLink = serviceLayout.querySelector("[data-service-link]");
 
   function scrollCardIntoView(card, behavior = "smooth") {
     if (!rail || !card) return;
@@ -184,6 +191,10 @@ document.querySelectorAll(".services-layout").forEach((serviceLayout) => {
       }
     });
 
+    if (detailLink) {
+      detailLink.href = `/services/#service-${key}`;
+      detailLink.textContent = `Explore ${data.title}`;
+    }
     if (detailNumber) detailNumber.textContent = data.number;
     if (detailTitle) detailTitle.textContent = data.title;
     if (detailBody) detailBody.textContent = data.body;

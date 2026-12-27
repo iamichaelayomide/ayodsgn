@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/site.css?v=22.2" />
+    <link rel="stylesheet" href="/assets/site.css?v=22.3" />
     <link rel="stylesheet" href="/assets/portfolio-showcase.css?v=3" />
   </head>
   <body class="home">
@@ -228,27 +228,6 @@
         </div>
       </section>
 
-      <section class="showcase-section showcase-visual-section" id="visual-design" aria-labelledby="visual-design-heading">
-        <div class="showcase-heading">
-          <div><p class="section-kicker">Graphic &amp; visual design</p><h2 id="visual-design-heading">Visual <em>design</em></h2><p class="showcase-lede">Thoughtfully designed presentations, research reports, brochures and brand communications. Work that makes complex ideas clear and memorable.</p></div>
-          <a class="button button-outline" href="/projects/#visual-design">Explore all visual design work</a>
-        </div>
-        <div class="showcase-grid">
-          <a class="showcase-visual" href="/projects/presentation-design/" aria-label="Read Slide deck design case study">
-            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/slides.webp" alt="Slide deck design portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Presentations</p><h3>Slide deck design</h3></div></div>
-          </a>
-          <a class="showcase-visual" href="/projects/research-design/" aria-label="Read Research designs case study">
-            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/research.webp" alt="Research designs portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Reports &amp; editorial</p><h3>Research designs</h3></div></div>
-          </a>
-          <a class="showcase-visual" href="/projects/brochure-design/" aria-label="Read Brochure design case study">
-            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/brochure.webp" alt="Brochure design portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Marketing collateral</p><h3>Brochure design</h3></div></div>
-          </a>
-        </div>
-      </section>
-
       <section class="services-section" id="services" aria-labelledby="services-heading">
         <div class="section-top">
           <div>
@@ -268,7 +247,7 @@
           <div class="service-carousel">
             <div class="service-carousel-controls">
               <p class="service-carousel-helper">Drag or swipe to explore</p>
-              <p class="service-carousel-count" data-service-count aria-live="polite">1 of 8</p>
+              <p class="service-carousel-count" data-service-count aria-live="polite">1 of 9</p>
               <div class="service-arrows" aria-label="Service carousel controls">
                 <button class="service-arrow" type="button" data-service-prev aria-label="Previous service">&larr;</button>
                 <button class="service-arrow" type="button" data-service-next aria-label="Next service">&rarr;</button>
@@ -315,6 +294,14 @@
                 <img class="service-card-icon" src="/assets/figma/service-iconsax-illustration-pen-tool.svg" alt="" />
                 <strong>Custom Vector Illustration &amp; Brand Assets</strong>
               </button>
+              <button class="service-card" type="button" data-service="visual" aria-pressed="false">
+                <span>09</span>
+                <img class="service-card-icon" src="/assets/figma/process-iconsax-document-sketch.svg" alt="" />
+                <strong>Visual Design &amp; Brand Communications</strong>
+              </button>
+            </div>
+            <div class="center-action">
+              <a class="button button-outline" data-service-link href="/services/#service-product">Explore Product Design &amp; UI UX Design</a>
             </div>
           </div>
         </div>
@@ -593,7 +580,7 @@
         </div>
       </div>
     </footer>
-    <script src="/assets/site.js?v=23.1"></script>
+    <script src="/assets/site.js?v=23.2"></script>
     <script>
       // Home project coverflow carousel: one progress value drives every card.
       const hpc = document.getElementById('home-proj-carousel');
