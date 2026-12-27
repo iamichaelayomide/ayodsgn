@@ -58,7 +58,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/site.css?v=22.2" />
-    <link rel="stylesheet" href="/assets/portfolio-showcase.css?v=2" />
+    <link rel="stylesheet" href="/assets/portfolio-showcase.css?v=3" />
   </head>
   <body class="home">
     <header class="site-header" data-theme="dark">
@@ -104,7 +104,7 @@
 
         <div class="project-carousel-controls" aria-label="Project carousel controls">
           <p class="project-carousel-helper">Drag or swipe projects</p>
-          <p class="project-carousel-count" data-home-project-count aria-live="polite">1 of 5</p>
+          <p class="project-carousel-count" data-home-project-count aria-live="polite">1 of 8</p>
           <div class="project-carousel-arrows">
             <button class="service-arrow" type="button" data-home-project-prev aria-label="Previous project">&larr;</button>
             <button class="service-arrow" type="button" data-home-project-next aria-label="Next project">&rarr;</button>
@@ -181,10 +181,44 @@
               </div>
             </article>
 
+            <article class="home-proj-card" role="listitem">
+              <div class="home-proj-card-img">
+                <img src="/assets/projects/live-websites/vykhtorya.webp" alt="Vykhtorya artist website" loading="lazy" />
+              </div>
+              <div class="home-proj-card-body">
+                <div>
+                  <h3>Vykhtorya</h3>
+                  <p>Artist Website</p>
+                </div>
+                <a class="home-proj-card-btn" href="/projects/vykhtorya/">See full project</a>
+              </div>
+            </article>
 
+            <article class="home-proj-card" role="listitem">
+              <div class="home-proj-card-img">
+                <img src="/assets/projects/live-websites/olympus.webp" alt="Olympus Atelier creative studio" loading="lazy" />
+              </div>
+              <div class="home-proj-card-body">
+                <div>
+                  <h3>Olympus Atelier</h3>
+                  <p>Creative Studio Website</p>
+                </div>
+                <a class="home-proj-card-btn" href="/projects/olympus-atelier/">See full project</a>
+              </div>
+            </article>
 
-
-
+            <article class="home-proj-card" role="listitem">
+              <div class="home-proj-card-img">
+                <img src="/assets/projects/live-websites/hauliin.jpg" alt="Hauliin freight and logistics website" loading="lazy" />
+              </div>
+              <div class="home-proj-card-body">
+                <div>
+                  <h3>Hauliin</h3>
+                  <p>Logistics Platform Website</p>
+                </div>
+                <a class="home-proj-card-btn" href="/projects/hauliin/">See full project</a>
+              </div>
+            </article>
           </div>
           <p class="proj-home-carousel-status" id="home-proj-carousel-status" aria-live="polite"></p>
         </div>
@@ -194,25 +228,6 @@
         </div>
       </section>
 
-      <section class="showcase-section" id="live-websites" aria-labelledby="live-websites-heading">
-        <div class="showcase-heading">
-          <div><p class="section-kicker">Web design</p><h2 id="live-websites-heading">Website <em>case studies</em></h2><p class="showcase-lede">Explore the thinking and design behind websites for creative businesses and technology platforms.</p></div>
-        </div>
-        <div class="showcase-grid">
-          <a class="showcase-site showcase-site--artist" href="/projects/vykhtorya/" aria-label="Read Vykhtorya case study">
-            <div class="showcase-site-media"><img src="/assets/projects/live-websites/vykhtorya.webp" alt="Vykhtorya in her blue and silver Afro Deity look" loading="lazy" decoding="async" /><span class="showcase-domain">vykhtorya.com</span></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Artist website</p><h3>Vykhtorya</h3><p>Music, visual storytelling, releases and live bookings.</p></div><span class="showcase-arrow" aria-hidden="true">→</span></div>
-          </a>
-          <a class="showcase-site showcase-site--olympus" href="/projects/olympus-atelier/" aria-label="Read Olympus Atelier case study">
-            <div class="showcase-site-media"><img src="/assets/projects/live-websites/olympus.webp" alt="Olympus Atelier conference stage coverage" loading="lazy" decoding="async" /><span class="showcase-domain">theolympusatelier.com</span></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Creative studio website</p><h3>Olympus Atelier</h3><p>A cinematic portfolio and enquiry experience for a production studio.</p></div><span class="showcase-arrow" aria-hidden="true">→</span></div>
-          </a>
-          <a class="showcase-site showcase-site--haul" href="/projects/hauliin/" aria-label="Read Hauliin case study">
-            <div class="showcase-site-media"><img src="/assets/projects/live-websites/hauliin.jpg" alt="Hauliin haulage truck with a shipping container" loading="lazy" decoding="async" /><span class="showcase-domain">hauliin.com</span></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Logistics platform website</p><h3>Hauliin</h3><p>A public-facing website for freight, clearing and haulage services.</p></div><span class="showcase-arrow" aria-hidden="true">→</span></div>
-          </a>
-        </div>
-      </section>
       <section class="showcase-section showcase-visual-section" id="visual-design" aria-labelledby="visual-design-heading">
         <div class="showcase-heading">
           <div><p class="section-kicker">Graphic &amp; visual design</p><h2 id="visual-design-heading">Visual <em>design</em></h2><p class="showcase-lede">Thoughtfully designed presentations, research reports, brochures and brand communications. Work that makes complex ideas clear and memorable.</p></div>
@@ -221,15 +236,15 @@
         <div class="showcase-grid">
           <a class="showcase-visual" href="/projects/presentation-design/" aria-label="Read Slide deck design case study">
             <div class="showcase-visual-media"><img src="/assets/projects/visual-design/slides.webp" alt="Slide deck design portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Presentations</p><h3>Slide deck design</h3></div><span class="showcase-arrow" aria-hidden="true">→</span></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Presentations</p><h3>Slide deck design</h3></div></div>
           </a>
           <a class="showcase-visual" href="/projects/research-design/" aria-label="Read Research designs case study">
             <div class="showcase-visual-media"><img src="/assets/projects/visual-design/research.webp" alt="Research designs portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Reports &amp; editorial</p><h3>Research designs</h3></div><span class="showcase-arrow" aria-hidden="true">→</span></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Reports &amp; editorial</p><h3>Research designs</h3></div></div>
           </a>
           <a class="showcase-visual" href="/projects/brochure-design/" aria-label="Read Brochure design case study">
             <div class="showcase-visual-media"><img src="/assets/projects/visual-design/brochure.webp" alt="Brochure design portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
-            <div class="showcase-card-copy"><div><p class="showcase-category">Marketing collateral</p><h3>Brochure design</h3></div><span class="showcase-arrow" aria-hidden="true">→</span></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Marketing collateral</p><h3>Brochure design</h3></div></div>
           </a>
         </div>
       </section>
@@ -722,6 +737,9 @@
         let lastTime = 0;
         let velocity = 0;
         let wheelTimer = 0;
+        let moved = false;
+        let pressedCard = null;
+        let pressedLink = null;
 
         const modulo = (value, size) => ((value % size) + size) % size;
         const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -825,7 +843,11 @@
         }
 
         hpc.addEventListener('pointerdown', (event) => {
+          if (event.button !== 0) return;
           dragging = true;
+          moved = false;
+          pressedCard = event.target.closest('.home-proj-card');
+          pressedLink = event.target.closest('a');
           startX = event.clientX;
           lastX = event.clientX;
           lastTime = performance.now();
@@ -834,13 +856,18 @@
           if (raf) cancelAnimationFrame(raf);
           raf = 0;
           hpc.classList.add('is-dragging');
-          hpc.setPointerCapture(event.pointerId);
+
         });
 
         hpc.addEventListener('pointermove', (event) => {
           if (!dragging) return;
           const now = performance.now();
           const dx = event.clientX - startX;
+          if (!moved && Math.abs(dx) < 6) return;
+          if (!moved) {
+            moved = true;
+            hpc.setPointerCapture(event.pointerId);
+          }
           progress = startProgress - dx / (cardWidth() * 0.65);
           target = progress;
           const dt = Math.max(16, now - lastTime);
@@ -854,12 +881,29 @@
           if (!dragging) return;
           dragging = false;
           hpc.classList.remove('is-dragging');
-          const projected = progress - velocity * 9;
-          snapTo(projected);
+          if (!moved && event.type === 'pointerup' && pressedCard && !pressedLink) {
+            const index = cards.indexOf(pressedCard);
+            if (index === nearestIndex(progress)) {
+              pressedCard.querySelector('.home-proj-card-btn')?.click();
+            } else if (index >= 0) {
+              moveToIndex(index);
+            }
+          } else if (moved) {
+            snapTo(progress - velocity * 9);
+          }
           if (event?.pointerId != null && hpc.hasPointerCapture(event.pointerId)) hpc.releasePointerCapture(event.pointerId);
         };
         hpc.addEventListener('pointerup', endDrag);
         hpc.addEventListener('pointercancel', endDrag);
+        hpc.addEventListener('pointerleave', (event) => {
+          if (dragging && !moved) endDrag({ type: 'pointercancel', pointerId: event.pointerId });
+        });
+        hpc.addEventListener('click', (event) => {
+          if (moved && event.detail > 0) {
+            event.preventDefault();
+            moved = false;
+          }
+        }, true);
 
         hpc.addEventListener('wheel', (event) => {
           const absX = Math.abs(event.deltaX);
