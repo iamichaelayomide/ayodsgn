@@ -1415,6 +1415,8 @@ h2 em {
 .srv-row[data-step="07"] { --stack-offset: 6; z-index: 7; }
 .srv-row[data-step="08"] { --stack-offset: 7; z-index: 8; }
 .srv-row[data-step="09"] { --stack-offset: 8; z-index: 9; }
+.srv-row[data-step="10"] { --stack-offset: 9; z-index: 10; }
+.srv-row[id^="service-"] { scroll-margin-top: 120px; }
 
 .srv-row.is-active {
   border-color: rgba(31, 70, 210, 0.18);
@@ -1560,6 +1562,9 @@ h2 em {
 
 .srv-row-action {
   margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .srv-row-cta {
