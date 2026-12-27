@@ -360,12 +360,6 @@ const testimonialEntries = [
     role: "CEO, Orca Securities Ltd",
   },
   {
-    rating: 4,
-    quote: "I needed a website for Bitzsznn that captures the energy and lets me collect payments directly. The site looks premium and the ticketing flow feels smooth.",
-    name: "Yungbitz",
-    role: "CEO, Bitzsznn Entertainment",
-  },
-  {
     rating: 5,
     quote: "Ayo brought structure to a complicated dashboard without making it feel heavy. Our core actions are easier to find and the product finally feels consistent.",
     name: "Anonymous SaaS lead",
