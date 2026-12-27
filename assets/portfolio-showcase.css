@@ -1,0 +1,65 @@
+/* Curated visual and live work, aligned to the existing portfolio rails. */
+.showcase-section,
+.showcase-jump {
+  width: min(calc(100% - (2 * var(--site-gutter))), var(--max));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.showcase-section {
+  padding-block: 46px 72px;
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+#case-studies { scroll-margin-top: calc(var(--header-height) + 24px); }
+.showcase-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.showcase-heading h2 { margin: 5px 0 0; }
+.showcase-heading .button { flex-shrink: 0; align-self: flex-end; }
+.showcase-lede { max-width: 610px; margin: 14px 0 0; font-size: 16px; color: var(--muted); line-height: 1.6; }
+.showcase-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.showcase-site, .showcase-visual {
+  display: block; min-width: 0; text-decoration: none; color: var(--ink);
+  border: 1px solid rgba(72,63,63,.11); border-radius: 14px; background: #fff; overflow: hidden;
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.showcase-site:hover,.showcase-visual:hover { transform: translateY(-4px); box-shadow: 0 14px 38px rgba(0,0,0,.08); }
+.showcase-site:focus-visible,.showcase-visual:focus-visible,.showcase-jump a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.showcase-site-media { position: relative; aspect-ratio: 1.5; overflow: hidden; background: #dbe5ea; }
+.showcase-site-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.showcase-site-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.24),transparent 43%,transparent 66%,rgba(0,0,0,.48)); pointer-events: none; }
+.showcase-site--artist img { object-position: center 34%; }
+.showcase-site--olympus img { object-position: center; }
+.showcase-site--haul img { object-position: center; }
+.showcase-live,.showcase-domain { position: absolute; z-index: 1; left: 14px; font: 500 12px/1.2 var(--sans); color: white; }
+.showcase-live { top: 14px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(255,255,255,.35); background: rgba(14,18,25,.78); padding: 7px 10px; border-radius: 30px; }
+.showcase-live span { width: 7px; height: 7px; border-radius: 100%; background: #a6f0a1; }
+.showcase-domain { bottom: 14px; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.showcase-visual-media { aspect-ratio: 808 / 632; background: #f4f3f1; overflow: hidden; }
+.showcase-visual-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.showcase-card-copy { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 18px 21px; }
+.showcase-card-copy > div { min-width: 0; }
+.showcase-card-copy h3 { font: 500 clamp(20px, 2vw, 28px)/1.15 var(--sans); letter-spacing: -.035em; margin: 4px 0 0; }
+.showcase-card-copy p { font: 400 14px/1.55 var(--sans); margin: 9px 0 0; color: var(--muted); }
+.showcase-card-copy .showcase-category { font: 500 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .065em; margin: 0; color: var(--muted); }
+.showcase-arrow { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #f0efed; color: var(--ink); font: 500 20px/1 var(--sans); }
+.showcase-site:hover .showcase-arrow,.showcase-visual:hover .showcase-arrow { background: var(--blue); color: white; }
+.showcase-jump { display:flex; flex-wrap:wrap; gap: 10px; padding: 0 0 16px; }
+.showcase-jump a { padding: 10px 16px; border: 1px solid rgba(72,63,63,.18); border-radius: 30px; color:var(--ink); text-decoration:none; font-size:14px; }
+.showcase-jump a:hover { background: var(--blue); color: #fff; }
+@media (max-width: 900px) {
+  .showcase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  .showcase-heading { align-items: flex-start; }
+  .showcase-heading .button { align-self: flex-start; }
+}
+@media (max-width: 600px) {
+  .showcase-section { padding-block: 32px 48px; }
+  .showcase-heading { flex-direction: column; gap: 14px; margin-bottom: 20px; }
+  .showcase-grid { grid-template-columns: minmax(0,1fr); }
+  .showcase-card-copy { padding: 16px; }
+  .showcase-lede { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .showcase-site,.showcase-visual { transition: none; } .showcase-site:hover,.showcase-visual:hover { transform: none; } }

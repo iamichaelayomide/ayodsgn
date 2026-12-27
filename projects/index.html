@@ -29,6 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/site.css?v=22.2" />
+    <link rel="stylesheet" href="/assets/portfolio-showcase.css?v=1" />
   </head>
   <body class="projects-page">
     <header class="site-header is-light">
@@ -57,8 +58,10 @@
         </div>
       </section>
 
+      <nav class="showcase-jump" aria-label="Portfolio categories"><a href="#case-studies">Case studies</a><a href="#live-websites">Live websites</a><a href="#visual-design">Visual design</a></nav>
       <!-- ── Project Grid ── -->
-      <section class="proj-grid-section" aria-label="Project showcase">
+      <section class="proj-grid-section" id="case-studies" aria-labelledby="case-studies-heading">
+        <div class="showcase-heading"><div><p class="section-kicker">In-depth work</p><h2 id="case-studies-heading">Case <em>studies</em></h2></div></div>
         <div class="proj-grid">
 
           <!-- Meala -->
@@ -117,35 +120,7 @@
             </div>
           </article>
 
-          <!-- Bitzsznn -->
-          <article class="proj-grid-card">
-            <div class="proj-card-media">
-              <img src="/assets/figma/bc833ee86d65f655cba770420f4cc4d1381fa7b1.png" alt="Bitzsznn full website design" loading="lazy" />
-            </div>
-            <div class="proj-card-info">
-              <div>
-                <h3>Bitzsznn</h3>
-                <p>Full Website Design</p>
-              </div>
-              <a class="proj-card-btn" href="/projects/bitsznn/">See project</a>
-            </div>
-          </article>
-
-          <!-- Caladium Foundation -->
-          <article class="proj-grid-card">
-            <div class="proj-card-media">
-              <img src="/assets/projects/caladium-foundation/01-home-hero.webp" alt="Caladium Foundation SME ecosystem website" loading="lazy" />
-            </div>
-            <div class="proj-card-info">
-              <div>
-                <h3>Caladium Foundation</h3>
-                <p>Full Website Design</p>
-              </div>
-              <a class="proj-card-btn" href="/projects/caladium-foundation/">See project</a>
-            </div>
-          </article>
-
-          <!-- Orca -->
+<!-- Orca -->
           <article class="proj-grid-card">
             <div class="proj-card-media">
               <img src="/assets/projects/orca-security/01-redesign-hero.webp" alt="Orca Securities website redesign" loading="lazy" />
@@ -159,6 +134,58 @@
             </div>
           </article>
 
+        </div>
+      </section>
+
+      <section class="showcase-section" id="live-websites" aria-labelledby="live-websites-heading">
+        <div class="showcase-heading">
+          <div><p class="section-kicker">Web design</p><h2 id="live-websites-heading">Live <em>websites</em></h2><p class="showcase-lede">Explore selected websites in the real world, from creative businesses to technology platforms.</p></div>
+        </div>
+        <div class="showcase-grid">
+          <a class="showcase-site showcase-site--artist" href="https://www.vykhtorya.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Vykhtorya live website">
+            <div class="showcase-site-media"><img src="/assets/projects/live-websites/vykhtorya.webp" alt="Vykhtorya in her blue and silver Afro Deity look" loading="lazy" decoding="async" /><span class="showcase-live"><span></span> Live website</span><span class="showcase-domain">vykhtorya.com</span></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Artist website</p><h3>Vykhtorya</h3><p>Music, visual storytelling, releases and live bookings.</p></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="showcase-site showcase-site--olympus" href="https://theolympusatelier.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Olympus Atelier live website">
+            <div class="showcase-site-media"><img src="/assets/projects/live-websites/olympus.webp" alt="Olympus Atelier conference stage coverage" loading="lazy" decoding="async" /><span class="showcase-live"><span></span> Live website</span><span class="showcase-domain">theolympusatelier.com</span></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Creative studio website</p><h3>Olympus Atelier</h3><p>A cinematic portfolio and enquiry experience for a production studio.</p></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="showcase-site showcase-site--haul" href="https://www.hauliin.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Hauliin live website">
+            <div class="showcase-site-media"><img src="/assets/projects/live-websites/hauliin.jpg" alt="Hauliin haulage truck with a shipping container" loading="lazy" decoding="async" /><span class="showcase-live"><span></span> Live website</span><span class="showcase-domain">hauliin.com</span></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Logistics platform website</p><h3>Hauliin</h3><p>A public-facing website for freight, clearing and haulage services.</p></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </div>
+      </section>
+      <section class="showcase-section showcase-visual-section" id="visual-design" aria-labelledby="visual-design-heading">
+        <div class="showcase-heading">
+          <div><p class="section-kicker">Graphic &amp; visual design</p><h2 id="visual-design-heading">Visual <em>design</em></h2><p class="showcase-lede">Thoughtfully designed presentations, research reports, brochures and brand communications. Work that makes complex ideas clear and memorable.</p></div>
+          <a class="button button-outline" href="https://www.behance.net/ayomidemichael5" target="_blank" rel="noopener noreferrer">View full Behance portfolio</a>
+        </div>
+        <div class="showcase-grid">
+          <a class="showcase-visual" href="https://www.behance.net/gallery/240362355/Slide-Deck-Design" target="_blank" rel="noopener noreferrer" aria-label="View Slide deck design on Behance">
+            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/slides.webp" alt="Slide deck design portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Presentations</p><h3>Slide deck design</h3></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="showcase-visual" href="https://www.behance.net/gallery/240362491/Research-Designs" target="_blank" rel="noopener noreferrer" aria-label="View Research designs on Behance">
+            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/research.webp" alt="Research designs portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Reports &amp; editorial</p><h3>Research designs</h3></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="showcase-visual" href="https://www.behance.net/gallery/240363087/Brochure-Design" target="_blank" rel="noopener noreferrer" aria-label="View Brochure design on Behance">
+            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/brochure.webp" alt="Brochure design portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Marketing collateral</p><h3>Brochure design</h3></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="showcase-visual" href="https://www.behance.net/gallery/240362239/Bio-Design" target="_blank" rel="noopener noreferrer" aria-label="View Bio design on Behance">
+            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/bio.webp" alt="Bio design portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Editorial &amp; profile design</p><h3>Bio design</h3></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="showcase-visual" href="https://www.behance.net/gallery/240362043/Social-Media-Designs" target="_blank" rel="noopener noreferrer" aria-label="View Social media designs on Behance">
+            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/social.webp" alt="Social media designs portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Campaign &amp; social graphics</p><h3>Social media designs</h3></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="showcase-visual" href="https://www.behance.net/gallery/240361293/Caladium-SME-Bootcamp-VIP-Invite" target="_blank" rel="noopener noreferrer" aria-label="View Caladium SME Bootcamp VIP invite on Behance">
+            <div class="showcase-visual-media"><img src="/assets/projects/visual-design/invite.webp" alt="Caladium SME Bootcamp VIP invite portfolio cover" width="808" height="632" loading="lazy" decoding="async" /></div>
+            <div class="showcase-card-copy"><div><p class="showcase-category">Event collateral</p><h3>Caladium SME Bootcamp VIP invite</h3></div><span class="showcase-arrow" aria-hidden="true">↗</span></div>
+          </a>
         </div>
       </section>
 
@@ -241,20 +268,20 @@
         <p class="testimonial-watermark watermark-two" aria-hidden="true">dsgn</p>
         <div class="testimonials-top"><h2 id="proj-testi-h2">What clients say</h2><div class="section-actions"><a class="button button-white-blue" href="https://calendar.app.google/Um4G3aYbGQ798AWw5" target="_blank" rel="noopener">Book a call</a><a class="button button-ghost-light" href="/projects/">See all projects</a></div></div>
         <div class="testimonial-ticker" data-ticker tabindex="0" aria-label="Client testimonials ticker"><div class="testimonial-track">
-          
-          <article class="testimonial-card tilt-left"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>The Caladium Foundation runs six programs, a community of 11,000+ entrepreneurs, and research publications across Nigeria. Ayo thought through the structure and the experience.</p><footer><strong>Anonymous product founder</strong><span>Lagos, Nigeria</span></footer></article>
+
+
           <article class="testimonial-card tilt-right"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>Working with Ayo was a great experience. He pays attention to details, listens well, works fast, and the quality of his work has a very classy vibe.</p><footer><strong>Hay_artz stores</strong><span>Founder</span></footer></article>
           <article class="testimonial-card tilt-left"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>I needed an ecommerce website for my fashion brand. The design is clean, the execution was smooth, and he delivered exactly what I had in mind.</p><footer><strong>Anonymous startup operator</strong><span>Toronto, Canada</span></footer></article>
           <article class="testimonial-card tilt-soft"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>I hired Ayo to handle the UI revamp for the Orca Securities website and he delivered exactly what we needed. His work is neat, he pays attention to details, and communication was smooth.</p><footer><strong>Olumide Adepoju</strong><span>CEO, Orca Securities Ltd</span></footer></article>
-          <article class="testimonial-card tilt-right"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>I needed a website for Bitzsznn that captures the energy and lets me collect payments directly. The site looks premium and ticketing flows smoothly.</p><footer><strong>Yungbitz</strong><span>CEO, Bitzsznn Entertainment</span></footer></article>
-          <article class="testimonial-card tilt-left" aria-hidden="true"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>The Caladium Foundation runs six programs, a community of 11,000+ entrepreneurs, and research publications across Nigeria. Ayo thought through the structure and the experience.</p><footer><strong>Anonymous product founder</strong><span>Lagos, Nigeria</span></footer></article>
+
+
           <article class="testimonial-card tilt-right" aria-hidden="true"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>Working with Ayo was a great experience. He pays attention to details, listens well, works fast, and the quality of his work has a very classy vibe.</p><footer><strong>Hay_artz stores</strong><span>Founder</span></footer></article>
           <article class="testimonial-card tilt-left" aria-hidden="true"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>I needed an ecommerce website for my fashion brand. The design is clean, the execution was smooth, and he delivered exactly what I had in mind.</p><footer><strong>Anonymous startup operator</strong><span>Toronto, Canada</span></footer></article>
           <article class="testimonial-card tilt-soft" aria-hidden="true"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>I hired Ayo to handle the UI revamp for the Orca Securities website and he delivered exactly what we needed. His work is neat, he pays attention to details, and communication was smooth.</p><footer><strong>Olumide Adepoju</strong><span>CEO, Orca Securities Ltd</span></footer></article>
-          <article class="testimonial-card tilt-right" aria-hidden="true"><div class="rating"><span>4.2/5</span><strong>&#9733;&#9733;&#9733;&#9733;&#9734;</strong></div><p>I needed a website for Bitzsznn that captures the energy and lets me collect payments directly. The site looks premium and ticketing flows smoothly.</p><footer><strong>Yungbitz</strong><span>CEO, Bitzsznn Entertainment</span></footer></article>
+
         </div></div>
-        <div class="testimonial-meta"><p>I help teams, businesses and companies build websites and mobile apps, that helps build business strategies.</p><div class="proof-stats"><span><strong data-count-target="2" data-count-suffix="+">2+</strong>years of design experience</span><span><strong data-count-target="97" data-count-suffix="%">97%</strong>customer satisfaction</span><span><strong data-count-target="7">7</strong>featured projects</span></div></div>
-        <div class="trusted-strip" aria-label="Trusted by several teams and organizations"><img src="/assets/figma/5e851a9c4c93df963b878e22930ebd901b11d6e9.svg" alt="Hay Artz" /><img src="/assets/figma/d517d39e4789cebe5f1f9f4fed8c59d2ece45453.png" alt="Delluxe Vogue" /><img src="/assets/figma/062e42fc656bb9eb84bcb34c99f896eb7b760ef2.png" alt="Bitzsznn Entertainment" /><img src="/assets/figma/e942ad15b7cec5068b22494754e808b99e019394.png" alt="Caladium SME Bootcamp" /><img src="/assets/figma/b16174b9b9d31569486f8b8a1bb3f8e0468893b2.png" alt="Orca Securities" /><img src="/assets/figma/292e1469c323e1fb0db7c47cf29e03cf9d1b2a3b.png" alt="BloodLines" /></div><p class="trusted-note">Trusted by several teams &amp; organizations</p>
+        <div class="testimonial-meta"><p>I help teams, businesses and companies build websites and mobile apps, that helps build business strategies.</p><div class="proof-stats"><span><strong data-count-target="2" data-count-suffix="+">2+</strong>years of design experience</span><span><strong data-count-target="97" data-count-suffix="%">97%</strong>customer satisfaction</span><span><strong data-count-target="8">8</strong>selected web &amp; product projects</span></div></div>
+        <div class="trusted-strip" aria-label="Trusted by several teams and organizations"><img src="/assets/figma/5e851a9c4c93df963b878e22930ebd901b11d6e9.svg" alt="Hay Artz" /><img src="/assets/figma/d517d39e4789cebe5f1f9f4fed8c59d2ece45453.png" alt="Delluxe Vogue" /><img src="/assets/figma/e942ad15b7cec5068b22494754e808b99e019394.png" alt="Caladium SME Bootcamp" /><img src="/assets/figma/b16174b9b9d31569486f8b8a1bb3f8e0468893b2.png" alt="Orca Securities" /><img src="/assets/figma/292e1469c323e1fb0db7c47cf29e03cf9d1b2a3b.png" alt="BloodLines" /></div><p class="trusted-note">Trusted by several teams &amp; organizations</p>
       </section>
 
       <section class="portfolio-faq-section" id="faq" aria-labelledby="proj-faq-h2">
@@ -352,6 +379,6 @@
       </div>
     </footer>
 
-    <script src="/assets/site.js?v=5.8"></script>
+    <script src="/assets/site.js?v=23.1"></script>
   </body>
 </html>
