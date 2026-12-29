@@ -1,0 +1,30 @@
+.enquiry-dialog{padding:0;width:min(calc(100% - 32px),580px);max-height:calc(100dvh - 32px);border:1px solid #eedbe8;border-radius:28px;background:#fdfafb;color:#272332;box-shadow:0 26px 100px #21132835;overflow:auto;font-family:var(--sans,Inter,sans-serif);margin:auto}
+.enquiry-dialog::backdrop{background:#17152092;backdrop-filter:blur(7px)}
+.enquiry-dialog[open]{animation:enquiry-in 200ms cubic-bezier(.23,1,.32,1)}
+@keyframes enquiry-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.enquiry-wrap{padding:32px 34px 27px}.enquiry-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.enquiry-eyebrow{font:650 12px/1.4 var(--sans);color:#815b73;letter-spacing:.06em;text-transform:uppercase}
+.enquiry-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid #e9dfe6;border-radius:50%;background:white;color:#574553;font-size:21px;cursor:pointer;transition:transform .16s}
+.enquiry-close:active,.enquiry-next:active,.enquiry-back:active{transform:scale(.97)}
+.enquiry-progress{height:4px;border-radius:20px;background:#f0dfe9;overflow:hidden;margin:0 0 26px}
+.enquiry-progress span{display:block;height:100%;width:25%;background:#d960a3;border-radius:20px;transition:width 220ms cubic-bezier(.23,1,.32,1)}
+.enquiry-question{font:650 clamp(25px,3vw,33px)/1.2 var(--sans);letter-spacing:-.04em;color:#26222e;margin:0 0 10px;text-wrap:balance}
+.enquiry-help{color:#726774;font-size:14px;line-height:1.55;margin:0 0 22px;max-width:400px}
+.enquiry-fields{display:grid;gap:12px}.enquiry-field{display:grid;gap:6px;font-size:13px;font-weight:560;color:#4a404d}
+.enquiry-field input,.enquiry-field textarea{width:100%;padding:13px 15px;min-height:48px;border:1px solid #e4dce5;border-radius:12px;background:#fff;color:#26222e;font:400 16px/1.45 var(--sans);outline:none}
+.enquiry-field input:focus,.enquiry-field textarea:focus{border-color:#d886b6;box-shadow:0 0 0 3px #f5d9e9}
+.enquiry-field textarea{min-height:114px;resize:vertical}
+.enquiry-choice{display:flex;align-items:center;gap:11px;padding:13px 14px;min-height:47px;border:1px solid #e7dfe7;border-radius:13px;background:white;cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+.enquiry-choice:has(input:checked){border-color:#db74ab;background:#fceef6}.enquiry-choice input{accent-color:#ca5293;width:17px;height:17px;flex:0 0 auto}
+.enquiry-actions{display:flex;justify-content:space-between;align-items:center;gap:13px;margin-top:25px}
+.enquiry-next,.enquiry-back{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:999px;font:600 14px/1.3 var(--sans);min-height:44px;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.enquiry-next{background:linear-gradient(#f7b1d9,#df78b7);border:1px solid #e69bc9;color:#392037;box-shadow:inset 0 1px 1px #fff8,0 4px 10px #d36da124}
+.enquiry-back{border:1px solid #e5dce5;background:#fff;color:#625461}.enquiry-back[disabled]{opacity:.4;cursor:default}.enquiry-next[disabled]{opacity:.65;cursor:wait}
+.enquiry-error{font-size:13px;color:#a01c4d;margin:12px 0 0}.enquiry-fallback{font-size:13px;color:#9a3871;text-decoration:underline;display:inline-block;margin-top:8px}
+.enquiry-privacy{font-size:11px;line-height:1.5;color:#837785;margin:14px 0 0}
+.enquiry-success{padding-block:20px;color:#4a404d;text-align:center}.enquiry-success-mark{display:grid;place-items:center;margin:0 auto 18px;width:60px;height:60px;border-radius:50%;background:#fbe1f0;color:#b54882;font-size:29px}
+.enquiry-success .enquiry-help{margin-inline:auto}.enquiry-success .enquiry-whatsapp{display:inline-flex;gap:8px;align-items:center;padding:12px 16px;border-radius:999px;background:#fff;border:1px solid #e3dce1;color:#275638;font-size:14px;font-weight:600}
+.enquiry-whatsapp img{width:20px;height:20px}.enquiry-honey{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.enquiry-dialog [hidden]{display:none!important}
+@media(max-width:600px){.enquiry-wrap{padding:23px 21px 22px}.enquiry-dialog{border-radius:22px;max-height:calc(100dvh - 24px);width:calc(100% - 24px)}.enquiry-question{font-size:26px}.enquiry-top{margin-bottom:13px}.enquiry-progress{margin-bottom:21px}.enquiry-actions{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.enquiry-dialog[open]{animation:none}.enquiry-progress span{transition:none}}

@@ -21,7 +21,7 @@ const caseStudyCss = await readFile("assets/case-study.css", "utf8");
 const home = await readFile("index.html", "utf8");
 
 const requiredSnippets = [
-  ["site title", "Ayo Design Studio"],
+  ["site title", "Ayo | Product, Web & Visual Designer"],
   ["primary nav", "main-nav"],
   ["responsive styles", "@media"],
   ["mobile menu script", "menu-toggle"],

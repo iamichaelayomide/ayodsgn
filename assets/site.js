@@ -45,30 +45,12 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 });
 
 const portfolioFaqs = [
-  {
-    question: "What kind of projects do you take on?",
-    answer: "I work on product design, mobile apps, SaaS dashboards, websites, landing pages, no-code builds, AI prototypes, custom product visuals, presentations, research reports, brochures, and brand communications."
-  },
-  {
-    question: "Can you redesign an existing website or product?",
-    answer: "Yes. I can audit what exists, identify weak points, clean up the user flow, and redesign the interface so it feels clearer and more premium."
-  },
-  {
-    question: "Do you only design, or can you also build?",
-    answer: "I can support both. Depending on the project, I can deliver Figma designs, no-code builds, frontend-ready sections, design systems, and launch support."
-  },
-  {
-    question: "What do you need before starting?",
-    answer: "A clear goal, any existing brand assets, product notes, reference links, and a quick call to understand the audience, scope, and timeline."
-  },
-  {
-    question: "How long does a project usually take?",
-    answer: "Small landing pages can move quickly, while full apps or dashboards need more time for flows, screens, review, and refinement. I scope each timeline before we begin."
-  },
-  {
-    question: "Can you work with founders and small teams?",
-    answer: "Yes. Most of my process is built for founders, startups, creators, and lean teams that need thoughtful design without unnecessary complexity."
-  }
+{question:"What do you need from me to get started?",answer:"A short conversation about your business, your audience and what you want to achieve. Bring any existing brand assets, references or product notes. If you're starting from scratch, that is fine too."},
+{question:"Do you design products, websites and brand visuals?",answer:"Yes. I work on mobile and web products, responsive websites, visual identities, presentations and campaign assets. We can focus on one service or combine them according to your goal."},
+{question:"How long does a project take?",answer:"It depends on scope and how quickly we can review decisions together. I establish deliverables and a realistic timeline before the work starts."},
+{question:"What do I get at the end?",answer:"The agreed design files, assets, prototypes or working website, plus any handoff details needed to use them confidently."},
+{question:"How many rounds of changes are included?",answer:"We agree on the review process and revisions when we define the scope, so you know what to expect before we start."},
+{question:"Do you work with clients in other cities or countries?",answer:"Yes. I work remotely and collaborate with teams across locations using clear, regular communication."}
 ];
 
 document.querySelectorAll(".portfolio-faq-list").forEach((list) => {
@@ -192,8 +174,9 @@ document.querySelectorAll(".services-layout").forEach((serviceLayout) => {
     });
 
     if (detailLink) {
-      detailLink.href = `/services/#service-${key}`;
-      detailLink.textContent = `Explore ${data.title}`;
+      const family = ({product:"product-design",mobile:"product-design",saas:"product-design",audit:"product-design",ai:"product-design",websites:"website-design",nocode:"website-design",illustration:"visual-design",visual:"visual-design"})[key];
+      detailLink.href = family ? `/services/${family}/` : `/services/#service-${key}`;
+      detailLink.textContent = "Explore " + ({product:"Product Design",websites:"Website Design & Development",visual:"Visual Design"}[key] || data.title);
     }
     if (detailNumber) detailNumber.textContent = data.number;
     if (detailTitle) detailTitle.textContent = data.title;
@@ -346,48 +329,8 @@ document.querySelectorAll("[data-service-stack]").forEach((section) => {
 });
 
 const testimonialEntries = [
-  {
-    rating: 5,
-    quote: "Ayo took a rough product idea and turned it into a flow our team could understand and build. The screens were clear, and every decision had a reason.",
-    name: "Anonymous product founder",
-    role: "Lagos, Nigeria",
-  },
-  {
-    rating: 5,
-    quote: "Working with Ayo was a great experience. He pays attention to details, listens well, works fast, and the quality of his work has a very classy vibe.",
-    name: "Hay_artz stores",
-    role: "Founder",
-  },
-  {
-    rating: 4,
-    quote: "The redesign made our offer easier to understand and gave the team a much clearer direction. Review rounds were focused and the handoff was organized.",
-    name: "Anonymous startup operator",
-    role: "Toronto, Canada",
-  },
-  {
-    rating: 5,
-    quote: "I hired Ayo to handle the UI revamp for the Orca Securities website and he delivered exactly what we needed. His work is neat, detailed, and communication was smooth.",
-    name: "Olumide Adepoju",
-    role: "CEO, Orca Securities Ltd",
-  },
-  {
-    rating: 5,
-    quote: "Ayo brought structure to a complicated dashboard without making it feel heavy. Our core actions are easier to find and the product finally feels consistent.",
-    name: "Anonymous SaaS lead",
-    role: "Austin, United States",
-  },
-  {
-    rating: 4,
-    quote: "The visual direction felt considered from the first presentation. He responded well to feedback and kept the final system flexible for our internal team.",
-    name: "Anonymous creative director",
-    role: "Berlin, Germany",
-  },
-  {
-    rating: 3,
-    quote: "The first direction needed another pass, but the feedback was handled thoughtfully. The final storefront is cleaner, faster to scan, and easier to maintain.",
-    name: "Anonymous e-commerce founder",
-    role: "Accra, Ghana",
-  },
+  {rating:5,quote:"Working with Ayo was a great experience. He pays attention to details, listens well, works fast, and the quality of his work has a very classy vibe.",name:"Hay_artz stores",role:"Founder"},
+  {rating:5,quote:"I hired Ayo to handle the UI revamp for the Orca Securities website and he delivered exactly what we needed. His work is neat, he pays attention to details, and communication was smooth.",name:"Olumide Adepoju",role:"CEO, Orca Securities Ltd"},
 ];
 
 document.querySelectorAll("[data-ticker]").forEach((ticker) => {

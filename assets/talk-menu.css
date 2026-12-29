@@ -1,0 +1,16 @@
+/* One immediate contact choice, grounded on whichever CTA opened it. */
+.talk-popover{position:fixed;z-index:2000;width:226px;max-width:calc(100vw - 24px);padding:6px;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #dfdfe9;border-radius:15px;box-shadow:0 10px 25px #14132130,0 2px 6px #17152812;color:#24242e;transform-origin:var(--popover-origin,top right);animation:talk-appear 155ms cubic-bezier(.23,1,.32,1) both}
+.talk-popover[hidden]{display:none!important}
+.talk-popover a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;text-decoration:none;color:#24242e;min-height:51px;background:transparent;transition:background 120ms}
+.talk-popover a:hover,.talk-popover a:focus-visible{background:#f2f2f8;outline:none}
+.talk-popover a:focus-visible{box-shadow:inset 0 0 0 2px #7988ed}
+.talk-popover strong{display:block;font:650 13px/1.25 var(--sans,Arial)}
+.talk-popover small{display:block;color:#757581;font:450 10px/1.4 var(--sans,Arial);margin-top:4px}
+.talk-popover .talk-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e7f6eb;color:#24883e;flex:none;font:650 18px/1 sans-serif}
+.talk-popover .talk-icon.mail{background:#eeecf8;color:#5263d3}
+.talk-popover .talk-icon img{width:18px;height:18px}
+.talk-popover .talk-arrow{margin-left:auto;color:#8e8e9a;font-size:14px}
+[data-talk-trigger][aria-expanded=true]{filter:brightness(.99)}
+@keyframes talk-appear{from{opacity:0;transform:translateY(-3px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.talk-popover{animation:none}}
+.talk-popover .talk-icon img{width:20px;height:20px;object-fit:contain;display:block}
