@@ -40,7 +40,7 @@ RewriteRule ^$ life/index.php [L]
 
 # Portfolio redirects (apex and www only; other applications untouched).
 RewriteCond %{HTTP_HOST} ^(?:www\.)?ayodsgn\.com$ [NC]
-RewriteRule ^services(?:/index\.html)?/?$ /#services [R=302,L,NE]
+RewriteRule ^services(?:/.*)?$ /#services [R=302,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?ayodsgn\.com$ [NC]
 RewriteRule ^blog(?:/index\.html)?/?$ /writing/ [R=302,L]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?ayodsgn\.com$ [NC]
