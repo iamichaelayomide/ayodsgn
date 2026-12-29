@@ -461,3 +461,8 @@
 @media(min-width:761px){.how-work .process-grid .process-step{min-height:clamp(142px,20vh,200px);padding-block:22px}.how-work .finish-section-head{align-self:start}}
 .how-work .process-step-copy h3{transition:color 100ms linear}
 @media(prefers-reduced-motion:reduce){.how-work .process-step-copy h3{transition:none}}
+
+/* Two contact paths in the sticky approach introduction. */
+.how-work .how-work-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px;width:100%}
+.how-work .how-work-actions .button{min-width:0;width:auto;min-height:44px;padding:0 17px;font:600 13px/1.2 var(--sans);white-space:nowrap;text-align:center;text-decoration:none}
+@media(max-width:380px){.how-work .how-work-actions{gap:8px}.how-work .how-work-actions .button{font-size:12px;padding-inline:13px}}
