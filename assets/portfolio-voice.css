@@ -16,3 +16,5 @@
 @media(max-width:760px){.message-composer .composer-voice{width:38px;height:38px;min-width:38px;flex-basis:38px}.message-composer .composer-voice svg{width:18px;height:18px}.composer-voice-panel{font-size:11px;max-width:100%}}
 @media(max-width:360px){.typing-footer .message-composer{gap:5px;padding-left:9px}.message-composer .composer-voice{width:34px;height:34px;min-width:34px;flex-basis:34px}}
 @media(prefers-reduced-motion:reduce){.message-composer .composer-voice{transition:none}.composer-voice-spinner{animation:none}}
+
+.composer-voice-panel[hidden]{display:none!important}

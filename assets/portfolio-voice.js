@@ -17,11 +17,11 @@
  const cancel=document.createElement('button');cancel.type='button';cancel.className='composer-voice-text';cancel.dataset.voiceCancel='';cancel.textContent='Cancel';cancel.hidden=true;
  const retry=document.createElement('button');retry.type='button';retry.className='composer-voice-text';retry.dataset.voiceRetry='';retry.textContent='Retry';retry.hidden=true;
  panel.append(status,timer,retry,cancel);composer.after(panel);
- const idleText='Audio goes to Google Gemini for transcription. Review before sending.';
+ const idleText='';
  const Context=window.AudioContext||window.webkitAudioContext;
  let state='idle',stream=null,ctx=null,processor=null,source=null,silence=null,chunks=[],total=0,peak=0,started=0,tick=0,requestId=0,audio=null,controller=null;
  input.maxLength=Math.max(input.maxLength,4000);
- const setStatus=(message,error=false)=>{status.textContent=message;panel.classList.toggle('is-error',error)};
+ const setStatus=(message,error=false)=>{status.textContent=message;panel.hidden=!message;panel.classList.toggle('is-error',error)};
  function setState(next){
   state=next;button.dataset.state=next;button.disabled=next==='requesting'||next==='transcribing';
   const recording=next==='recording',busy=next==='transcribing'||next==='requesting';
@@ -51,7 +51,7 @@
  }
  async function begin(){
   if(!Context||!navigator.mediaDevices?.getUserMedia){setStatus('Microphone recording is unavailable here. You can still type your message.',true);return}
-  audio=null;chunks=[];total=0;peak=0;closeMenu();let token=++requestId;setState('requesting');setStatus('Allow microphone access to record. Audio is processed by Google Gemini.');
+  audio=null;chunks=[];total=0;peak=0;closeMenu();let token=++requestId;setState('requesting');setStatus('Allow microphone access. Audio is sent to a transcription service.');
   try{
    ctx=new Context();const activeCtx=ctx;const resumed=activeCtx.resume().catch(()=>{});
    const activeStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false});
@@ -64,7 +64,7 @@
     const copy=new Float32Array(pcm.subarray(0,Math.min(space,pcm.length)));if(copy.length){chunks.push(copy);total+=copy.length;for(let i=0;i<copy.length;i++)peak=Math.max(peak,Math.abs(copy[i]));}
     if(total>=ctx.sampleRate*LIMIT)stop();
    };
-   source.connect(processor);processor.connect(silence);silence.connect(ctx.destination);started=performance.now();setState('recording');setStatus('Recording… stop to turn your voice into text.');elapsed();
+   source.connect(processor);processor.connect(silence);silence.connect(ctx.destination);started=performance.now();setState('recording');setStatus('Recording… stop to transcribe your voice.');elapsed();
    tick=setInterval(()=>{elapsed();if(performance.now()-started>=LIMIT*1000+1000)stop()},200);
   }catch(e){if(token!==requestId)return;release();chunks=[];setState('idle');setStatus(e?.name==='NotAllowedError'?'Microphone access was denied. You can still type.':'Could not start your microphone. You can still type.',true)}
  }
