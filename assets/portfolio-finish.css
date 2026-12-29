@@ -466,3 +466,6 @@
 .how-work .how-work-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px;width:100%}
 .how-work .how-work-actions .button{min-width:0;width:auto;min-height:44px;padding:0 17px;font:600 13px/1.2 var(--sans);white-space:nowrap;text-align:center;text-decoration:none}
 @media(max-width:380px){.how-work .how-work-actions{gap:8px}.how-work .how-work-actions .button{font-size:12px;padding-inline:13px}}
+
+/* Keep the expanded tool constellation legible on small screens. */
+@media(max-width:460px){.tools-orbit .orbit-tool{width:34px;height:34px;border-radius:10px}.tools-orbit .orbit-tool img{width:22px;height:22px}}

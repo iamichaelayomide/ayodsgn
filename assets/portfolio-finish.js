@@ -45,12 +45,13 @@
  const outer=document.createElementNS(ns,'ellipse'),inner=document.createElementNS(ns,'ellipse');paths.append(outer,inner);orbit.prepend(paths);
  const note=document.createElement('div');note.className='orbit-note';note.setAttribute('aria-hidden','true');note.hidden=true;orbit.append(note);
  const hint=document.createElement('div');hint.className='galaxy-hint';hint.textContent='Grab a tool and give the galaxy a spin';orbit.append(hint);
- const phrases=['I make ideas tangible in Figma.','I turn designs into code.','I get people in the same room.','My thinking partner for the tricky bits.','A second brain for building.','Where the moodboards begin.','Where good work meets good people.','My window to the internet.'];
+ const phrases=icons.map(icon=>icon.dataset.orbitPhrase||icon.getAttribute('aria-label'));
+ const groupCounts=[Math.ceil(icons.length/2),Math.floor(icons.length/2)];
  const mq=matchMedia('(prefers-reduced-motion: reduce)');
  let visible=false,raf=0,w=0,h=0,phase=0,last=performance.now(),rings=[],hovered=null,focused=null,holding=null,velocity=Math.PI*2/39000,typed=0,noteTimeout=0,hideTimeout=0,rect;
  const base=Math.PI*2/39000,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function size(){w=orbit.clientWidth;h=orbit.clientHeight;let mobile=w<600;paths.setAttribute('viewBox','0 0 '+w+' '+h);rings=mobile?[[w*.415,h*.37],[w*.29,h*.225]]:[[Math.min(w*.42,445),h*.37],[Math.min(w*.29,307),h*.255]];[outer,inner].forEach((p,i)=>{p.setAttribute('cx',w/2);p.setAttribute('cy',h/2);p.setAttribute('rx',rings[i][0]);p.setAttribute('ry',rings[i][1])});draw()}
- function draw(){if(!rings.length)return;icons.forEach((el,i)=>{let group=i%2,slot=Math.floor(i/2)*Math.PI/2+(group?Math.PI/4:0),t=phase+slot-.58,[rx,ry]=rings[group],depth=Math.sin(t);el.style.setProperty('--orbit-x',(w/2+rx*Math.cos(t)).toFixed(2)+'px');el.style.setProperty('--orbit-y',(h/2+ry*depth).toFixed(2)+'px');el.style.setProperty('--orbit-scale',(.88+.10*(depth+1)).toFixed(3));el.style.setProperty('--orbit-z',depth<0?'1':'3')});orbit.classList.add('is-orbiting')}
+ function draw(){if(!rings.length)return;icons.forEach((el,i)=>{let group=i%2,slot=Math.floor(i/2)*2*Math.PI/groupCounts[group]+(group?Math.PI/groupCounts[group]:0),t=phase+slot-.58,[rx,ry]=rings[group],depth=Math.sin(t);el.style.setProperty('--orbit-x',(w/2+rx*Math.cos(t)).toFixed(2)+'px');el.style.setProperty('--orbit-y',(h/2+ry*depth).toFixed(2)+'px');el.style.setProperty('--orbit-scale',(.88+.10*(depth+1)).toFixed(3));el.style.setProperty('--orbit-z',depth<0?'1':'3')});orbit.classList.add('is-orbiting')}
  function frame(now){raf=0;if(!visible||document.hidden||mq.matches)return;let dt=Math.min(50,now-last);last=now;
   if(holding){if(now-holding.lastMove>115){velocity+=(base*4-velocity)*(1-Math.exp(-dt/220));phase+=velocity*dt;draw()}}
   else if(!hovered&&!focused){velocity+=(base-velocity)*(1-Math.exp(-dt/920));phase+=velocity*dt;draw()}
