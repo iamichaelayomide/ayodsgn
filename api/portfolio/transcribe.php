@@ -77,7 +77,7 @@ try {
         if (($state['day']??'')!==$day) $state=['day'=>$day,'used'=>0,'hour'=>$hour,'visitors'=>[]];
         if (($state['hour']??'')!==$hour) {$state['hour']=$hour;$state['visitors']=[];}
         $used=(int)($state['used']??0);$count=(int)($state['visitors'][$visitor]??0);
-        if ($used>=15||$count>=3) $limited=true;
+        if ($used>=15||$count>=5) $limited=true;
         else {
             $state['used']=$used+1; $state['visitors'][$visitor]=$count+1;
             $encoded=json_encode($state,JSON_THROW_ON_ERROR);
