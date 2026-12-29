@@ -18,3 +18,14 @@
 @media(prefers-reduced-motion:reduce){.message-composer .composer-voice{transition:none}.composer-voice-spinner{animation:none}}
 
 .composer-voice-panel[hidden]{display:none!important}
+
+/* One optical text scale for all three parts of the composer, including mobile Safari. */
+.typing-footer .message-composer .composer-to,
+.typing-footer .message-composer input,
+.typing-footer .message-composer .composer-send{
+ font-family:var(--sans);font-size:16px!important;font-weight:500;line-height:1.4!important;letter-spacing:normal
+}
+.typing-footer .message-composer .composer-to{white-space:nowrap;flex-shrink:0}
+.typing-footer .message-composer input{min-width:0}
+.typing-footer .message-composer .composer-send{white-space:nowrap;flex-shrink:0}
+@media(max-width:390px){.typing-footer .message-composer .composer-send{padding-inline:11px}.typing-footer .message-composer{gap:6px}}
