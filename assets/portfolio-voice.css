@@ -1,0 +1,18 @@
+/* Portfolio voice input: compact, accessible, consistent with the message composer. */
+.message-composer .composer-voice{flex:0 0 40px;width:40px;height:40px;min-width:40px;border:1px solid #ecd8eb;border-radius:50%;background:#f9eff8;color:#9f388d;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .18s,color .18s,transform .18s,box-shadow .18s}
+.message-composer .composer-voice svg{width:19px;height:19px;display:block}
+.message-composer .composer-voice:hover:not(:disabled){background:#f4dfef;color:#81226f}
+.message-composer .composer-voice:active:not(:disabled){transform:scale(.94)}
+.message-composer .composer-voice:focus-visible,.composer-voice-text:focus-visible{outline:2px solid #6a79ec;outline-offset:3px}
+.message-composer .composer-voice[data-state=recording]{color:#d73356;border-color:#ffd6dc;background:#fff1f3;box-shadow:0 0 0 3px #fdd9e270}
+.message-composer .composer-voice:disabled{cursor:wait;opacity:.76}
+.composer-voice-panel{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;max-width:min(100%,650px);margin:8px 0 0;padding:0 6px;color:#6e687a;text-align:center;font:500 11px/1.45 var(--sans);min-height:20px}
+.composer-voice-panel.is-error{color:#9a2440}
+.composer-voice-panel [hidden]{display:none!important}
+.composer-voice-timer{font-variant-numeric:tabular-nums;color:#c82c54;font-weight:650}
+.composer-voice-text{border:0;background:none;color:#455ac5;text-decoration:underline;text-underline-offset:2px;font:inherit;cursor:pointer;padding:3px 5px}
+.composer-voice-spinner{width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:composer-voice-turn .9s linear infinite}
+@keyframes composer-voice-turn{to{transform:rotate(360deg)}}
+@media(max-width:760px){.message-composer .composer-voice{width:38px;height:38px;min-width:38px;flex-basis:38px}.message-composer .composer-voice svg{width:18px;height:18px}.composer-voice-panel{font-size:11px;max-width:100%}}
+@media(max-width:360px){.typing-footer .message-composer{gap:5px;padding-left:9px}.message-composer .composer-voice{width:34px;height:34px;min-width:34px;flex-basis:34px}}
+@media(prefers-reduced-motion:reduce){.message-composer .composer-voice{transition:none}.composer-voice-spinner{animation:none}}
