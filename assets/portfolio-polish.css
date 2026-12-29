@@ -1,0 +1,87 @@
+/* Preview-only typography and polish. Boldonse is the expressive display
+   voice; Inter Variable carries navigation, interface labels and long reading. */
+:root{
+  --serif:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --display:"Boldonse","Inter",ui-sans-serif,system-ui,sans-serif;
+  --section-space:clamp(64px,6.5vw,104px);
+  --section-content-gap:clamp(24px,4vw,52px);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+body{font-family:var(--sans);font-weight:405;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,.page-hero h1,.proj-page-hero h1,.play-hero h1,.about-h1,.srv-hero h1,.conversion-offer-inner h1,.case-hero h1 {
+  font-family:var(--display)!important;font-weight:400!important;line-height:1.14!important;letter-spacing:-.045em!important;
+  font-size:clamp(30px,4.3vw,62px)!important;overflow-wrap:normal;text-wrap:balance;
+}
+h2{font-family:var(--sans);font-weight:625;letter-spacing:-.045em;line-height:1.12}
+h1 em,h2 em{font-style:normal}
+.home .hero-content{width:min(100%,1080px)}
+.home .hero-content h1{font-size:clamp(34px,5.4vw,77px)!important;line-height:1.13!important;letter-spacing:-.045em!important;text-transform:uppercase}
+.home .hero-content p{font:405 clamp(15px,1.4vw,18px)/1.6 var(--sans);max-width:650px;margin:24px auto 0;text-wrap:pretty}
+.home .hero-actions{gap:12px;margin-top:30px}
+.home .hero-wordmark{font-family:var(--sans);font-weight:750}
+.home .section-top h2,.home #projects #projects-heading,.home .testimonials-top h2,.home .portfolio-faq-inner>h2,.home #process-heading {
+  font-family:var(--display)!important;font-size:clamp(30px,3.8vw,54px)!important;font-weight:400!important;letter-spacing:-.045em!important;line-height:1.14!important;text-transform:uppercase;text-wrap:balance;
+}
+.home #projects{scroll-margin-top:var(--header-height)}
+.home #projects .section-kicker{margin-bottom:12px}
+.home #projects .section-top>div:first-child{min-width:0}
+.home #projects .home-proj-card-body h3{font-weight:625;font-size:clamp(25px,2.7vw,38px);letter-spacing:-.045em}
+.home #projects .home-proj-card-body p{font-weight:405;color:var(--muted)}
+.case-hero h1,.case-hero .case-title{font-family:var(--display)!important;font-size:clamp(32px,6.1vw,80px)!important;line-height:1.12!important;font-weight:400!important;letter-spacing:-.045em!important;text-wrap:balance}
+.case-page h2,.case-page h3{font-family:var(--sans);font-weight:625;letter-spacing:-.04em;line-height:1.19}
+.case-page .case-hero-top{gap:clamp(26px,5vw,76px);align-items:end}
+.case-page .case-kicker{letter-spacing:.10em}
+.case-page .case-summary,.section-lede,.proj-page-hero-desc,.section-desc{line-height:1.6;text-wrap:pretty}
+.main-nav a,.nav-cta,.menu-toggle,.button,.text-link-button,.service-arrow,.filter-pills button,.case-back,.case-live-link {
+  font-family:var(--sans)!important;font-weight:550;font-size:14px;letter-spacing:-.015em;text-transform:none;
+}
+.main-nav a{font-size:14px;font-weight:500}
+.nav-cta,.button,.text-link-button{min-height:48px;padding-inline:22px}
+.nav-cta{min-height:44px}
+.section-top{gap:clamp(16px,3vw,36px);align-items:flex-end}
+.section-top>div:first-child{min-width:0}
+.section-actions{min-width:0;flex:0 0 auto;gap:10px;flex-wrap:wrap}
+.section-actions .button,.section-actions .button-primary{min-width:0;width:auto;flex:0 0 auto}
+.home .service-card strong,.home .service-card.is-selected strong{font-family:var(--sans);font-weight:625;font-size:clamp(23px,2.3vw,31px);letter-spacing:-.04em;line-height:1.13;text-wrap:balance}
+.footer-cta-col h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2vw,30px);line-height:1.25;letter-spacing:-.045em}
+.footer-nav-col h3{font-family:var(--sans);font-weight:625;font-size:20px;letter-spacing:-.035em;margin-bottom:20px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.button,.nav-cta,.service-arrow,.home-proj-card-btn{transition-property:transform,background-color,color,border-color,opacity;transition-duration:180ms;transition-timing-function:var(--ease-out)}
+.button:active,.nav-cta:active,.service-arrow:active{transform:scale(.97)}
+.home #projects .project-carousel-arrows{gap:8px}
+.home #projects .project-carousel-controls{margin-top:12px}
+@media(max-width:760px){
+  .home .hero-content h1{font-size:clamp(30px,7.7vw,51px)!important;line-height:1.16!important}
+  .section-top{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+  .section-actions{justify-content:flex-start;width:100%;gap:8px}
+  .section-actions .button,.section-actions .button-primary{flex:1 1 auto;max-width:none;font-size:13px;padding:0 14px;min-height:48px}
+  .home #projects .section-actions .button{flex:1 1 0}
+  .home .section-top h2,.home #projects #projects-heading,.home .testimonials-top h2,.home #process-heading{font-size:clamp(28px,6.7vw,46px)!important}
+  .case-hero .case-title{font-size:clamp(32px,6.3vw,52px)!important}
+  .home #projects .project-carousel-controls{gap:8px}
+  .home #projects .center-action{margin-top:24px}
+}
+@media(prefers-reduced-motion:reduce){.button,.nav-cta,.service-arrow,.home-proj-card-btn{transition:none!important}}
+
+/* Boldonse has tall glyphs; optically space lines instead of letting them collide. */
+h1,.page-hero h1,.proj-page-hero h1,.play-hero h1,.about-h1,.srv-hero h1,.conversion-offer-inner h1,.case-hero h1,.case-hero .case-title{line-height:1.28!important;letter-spacing:-.018em!important}
+.home .hero-content h1{line-height:1.31!important;letter-spacing:-.018em!important}
+.home .section-top h2,.home #projects #projects-heading,.home .testimonials-top h2,.home .portfolio-faq-inner>h2,.home #process-heading{line-height:1.27!important;letter-spacing:-.018em!important}
+.home .hero-wordmark{opacity:.58;bottom:-12px}
+@media(max-width:760px){.home .hero-content h1{line-height:1.34!important}.home .hero-wordmark{opacity:.43;bottom:-9px}.home .hero-content p{margin-top:20px}}
+.service-arrow{font-size:0!important}
+.service-arrow::before{font-size:18px;line-height:1;transform:translateY(-.5px)}
+.service-arrow:hover:not(:disabled){transform:scale(1.035)}
+.service-arrow:active:not(:disabled){transform:scale(.97)}
+
+/* Shared rounded controls: soft gradient highlight, tactility and quick feedback. */
+.button-primary,.nav-cta{border-radius:999px!important;background:linear-gradient(180deg,#7995fa 0%,#5c76ed 42%,#3653d8 100%)!important;border:1px solid #768cf5!important;color:#fff!important;box-shadow:inset 0 1px 1px #ffffff9c,inset 0 -1px 2px #2c4598aa,0 3px 9px #4c61d62a;transition:transform 180ms var(--ease-out),filter 180ms ease,box-shadow 180ms ease!important}
+.button-primary:hover,.nav-cta:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.button-primary:active,.nav-cta:active{transform:scale(.97)}
+.button-outline{border-radius:999px!important}
+/* The same soft rounded construction for every filled/outline CTA, including pink. */
+.button-pink,.btn-pink,.button-pink-solid{border-radius:999px!important;background:linear-gradient(180deg,#f17ac8 0%,#dc46ad 43%,#bf218b 100%)!important;border:1px solid #e05cb8!important;color:#fff!important;box-shadow:inset 0 1px 1px #ffffff91,inset 0 -1px 2px #8f1d6e99,0 3px 9px #ab2c8e24;transition:transform 180ms var(--ease-out),filter 180ms ease,box-shadow 180ms ease!important}
+.button-pink:hover,.btn-pink:hover,.button-pink-solid:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.button-pink:active,.btn-pink:active,.button-pink-solid:active{transform:scale(.97)}
+.button-ghost-light,.button-white-cta,.button-white-blue,.button-soft,.text-link-button,.button-ghost,.button-outline{border-radius:999px!important}

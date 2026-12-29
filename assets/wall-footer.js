@@ -1,0 +1,1 @@
+(function(){let open=document.querySelector('[data-wall-compose-open]'),d=document.querySelector('.wall-footer-drawer');if(!open||!d)return;open.addEventListener('click',()=>{d.showModal();d.querySelector('input')?.focus()});d.querySelector('[data-wall-compose-close]')?.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});})();

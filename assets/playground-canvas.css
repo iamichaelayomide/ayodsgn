@@ -1,0 +1,108 @@
+html,body.playground-wall-page{margin:0;width:100%;height:100%;overflow:hidden;background:#f8f8fb;color:#22222d;font-family:var(--sans)}
+.wall-nav{height:68px;position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:28px;padding:0 clamp(16px,4vw,58px);background:#fffffff0;border-bottom:1px solid #dedde8;box-shadow:0 4px 16px #24243b0a}
+.wall-mark{display:block;width:42px;height:42px;flex:none}.wall-mark img{width:100%;height:100%;object-fit:contain;filter:brightness(0)}
+.wall-nav nav{display:flex;align-items:center;gap:22px;flex:1}
+.wall-nav nav a{font:550 13px/1.25 var(--sans);color:#747482;text-decoration:none}
+.wall-nav nav a[aria-current=page]{color:#101016;font-weight:650}
+.wall-contact{display:inline-flex;align-items:center;min-height:39px;padding:0 17px;border-radius:999px;font:550 12px/1 var(--sans);white-space:nowrap}
+.wall-stage{position:absolute;inset:68px 0 0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#ceccdb70 .9px,transparent 1px) 0 0/17px 17px,#fff;outline:none}
+.wall-stage.is-dragging{cursor:grabbing}
+.wall-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.wall-tile{position:absolute;display:grid;grid-template-columns:repeat(6,1fr);width:1920px;height:1380px;gap:14px;padding:7px;box-sizing:border-box}
+.wall-column{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+.wall-card{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;border:0;border-radius:2px;background:#f0eef4;padding:0;cursor:inherit;isolation:isolate;outline-offset:-4px;transition:filter .15s}
+.wall-card img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;position:absolute;inset:0}
+.wall-card[data-category="Social & Print"] img{object-fit:contain;background:#f5f4f7}
+.wall-card-caption{position:absolute;bottom:9px;left:50%;transform:translate(-50%,5px);background:#5f70e7;color:white;padding:6px 10px;border-radius:999px;font-size:12px;line-height:1.2;opacity:0;transition:opacity .15s,transform .15s;white-space:nowrap;pointer-events:none}
+.wall-card:hover .wall-card-caption,.wall-card:focus-visible .wall-card-caption{opacity:1;transform:translate(-50%,0)}
+.wall-empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:500 15px/1.4 var(--sans);color:#747480;pointer-events:none}
+.wall-info{position:fixed;z-index:31;bottom:20px;left:20px;background:#ffffffe6;border:1px solid #e5e2ed;border-radius:17px;padding:13px 16px;max-width:300px;backdrop-filter:blur(10px);box-shadow:0 6px 22px #15153515}
+.wall-info h1{font-family:var(--sans)!important;font-weight:650!important;letter-spacing:-.04em!important;font-size:21px!important;line-height:1.2!important;color:#15151c;margin:0 0 4px!important}.wall-info h1 span{color:#5f70e7}.wall-info p{font:430 11px/1.4 var(--sans);margin:0;color:#737383}
+.wall-controls{position:fixed;z-index:31;right:20px;bottom:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.wall-filters,.wall-zoom{display:flex;align-items:center;border-radius:999px;background:#ffffffe9;border:1px solid #e1dfea;box-shadow:0 4px 18px #22254a14;padding:4px;gap:3px}
+.wall-controls button{border:0;background:transparent;border-radius:999px;padding:9px 12px;font:550 11px/1.2 var(--sans);color:#696878;cursor:pointer;white-space:nowrap}
+.wall-filters button[aria-pressed=true]{background:#1c1d28;color:#fff}
+.wall-zoom button{min-width:32px}.wall-zoom button:hover,.wall-filters button:hover{background:#e3e2ed;color:#252430}.wall-filters button[aria-pressed=true]:hover{background:#1c1d28;color:#fff}
+.wall-exit{position:fixed;z-index:31;top:82px;right:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #e7e4ed;box-shadow:0 3px 12px #15152512;color:#242433;text-decoration:none;font-size:25px;line-height:1}
+.wall-preview{border:0;border-radius:18px;width:min(85vw,1000px);max-height:90vh;background:#fff;padding:16px;color:#22222d;overflow:hidden;box-shadow:0 20px 70px #17142e49}
+.wall-preview::backdrop{background:#14141bce}
+.wall-preview img{max-width:100%;max-height:73vh;object-fit:contain;display:block;margin:auto}
+.wall-preview p{text-align:center;margin:12px 0 0;font:600 13px/1.4 var(--sans)}
+.wall-close{position:absolute;top:12px;right:12px;width:35px;height:35px;border-radius:50%;border:0;background:#fff;color:#20202b;font-size:25px;cursor:pointer;z-index:2}
+@media(max-width:760px){.wall-nav{height:60px;padding:0 14px;gap:12px}.wall-mark{width:32px;height:32px}.wall-nav nav{gap:12px}.wall-nav nav a{font-size:11px}.wall-nav nav a:nth-child(3){display:none}.wall-contact{font-size:10px;padding:0 12px;min-height:34px}.wall-stage{top:60px}.wall-exit{top:72px;right:12px}.wall-info{left:12px;bottom:73px;max-width:230px;padding:10px 12px}.wall-info h1{font-size:18px!important}.wall-controls{left:12px;right:12px;bottom:12px;justify-content:space-between;gap:5px}.wall-controls button{padding:8px 7px;font-size:10px}.wall-zoom button{min-width:25px}}
+@media(prefers-reduced-motion:reduce){.wall-card-caption{transition:none}}
+@media(max-width:760px){.wall-controls{display:grid;grid-template-columns:1fr;justify-items:end;gap:6px;left:12px;right:12px;bottom:12px}.wall-filters{grid-row:2;justify-self:center;max-width:100%}.wall-zoom{grid-row:1;justify-self:end}.wall-info{bottom:106px;max-width:215px}.wall-info p{line-height:1.45}}
+
+/* Artwork is the object, not a card inside another frame. */
+.wall-tile{display:block;padding:0;gap:0}
+.wall-card{position:absolute;display:block;border:0;border-radius:7px;background:transparent;box-shadow:none}
+.wall-card img,.wall-card[data-category="Social & Print"] img{object-fit:contain;background:transparent;border-radius:inherit}
+.wall-card-caption{max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;background:#17171abd;backdrop-filter:blur(9px);font-size:11px}
+.wall-preview{width:max-content;max-width:calc(100vw - 96px);max-height:calc(100dvh - 50px);padding:0;border-radius:0;border:0;background:transparent;box-shadow:none;color:#f5f5f7;overflow:visible}
+.wall-preview::backdrop{background:#15151de8;backdrop-filter:blur(5px)}
+.wall-preview img{width:auto;height:auto;max-width:min(82vw,1100px);max-height:80dvh;display:block;object-fit:contain;border-radius:6px;box-shadow:0 16px 48px #0005;margin:0 auto}
+.wall-preview p{color:#fff;font:500 13px/1.45 var(--sans);margin:14px auto 0;text-align:center;max-width:80vw}
+.wall-close{position:fixed;top:24px;right:28px;width:42px;height:42px;background:#ffffff16;color:white;box-shadow:none;border:1px solid #ffffff35;font-size:28px}
+.wall-preview .wall-close:hover{background:#ffffff2d}
+@media(max-width:760px){.wall-preview{max-width:calc(100vw - 24px)}.wall-preview img{max-width:calc(100vw - 24px);max-height:78dvh}.wall-close{top:14px;right:14px}}
+
+/* Compact Ayo dock: grounded on one soft glass fade, high-contrast controls. */
+.wall-bottom-fade{position:fixed;inset:auto 0 0;height:156px;z-index:29;pointer-events:none;background:linear-gradient(transparent,#10101722 42%,#10101755);backdrop-filter:blur(10px);mask-image:linear-gradient(transparent,#000 72%)}
+.wall-dock{position:fixed;z-index:31;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;width:max-content;max-width:calc(100vw - 40px);padding:12px 14px 12px 16px;border:1px solid #ffffff27;border-radius:20px;background:#1b1922ee;color:#fff;box-shadow:0 12px 44px #1714214a,inset 0 1px #ffffff10;backdrop-filter:blur(16px)}
+.wall-dock .wall-info{position:static;display:flex;align-items:center;gap:11px;max-width:none;flex:none;background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;border-radius:0}
+.wall-info-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f6ceea,#b9a9fa);color:#22162f;font-size:22px;box-shadow:0 2px 10px #d5a9f22d}
+.wall-dock .wall-info h1{color:#fff;font-size:18px!important;margin:0 0 3px!important;font-weight:660!important;letter-spacing:-.035em!important}
+.wall-dock .wall-info h1 span{color:#f0b4e1}
+.wall-dock .wall-info p{color:#d0cad9;font-size:10px;white-space:nowrap}
+.wall-dock .wall-controls{position:static;display:flex;gap:12px;align-items:center;flex-wrap:nowrap}
+.wall-dock .wall-filters,.wall-dock .wall-zoom{background:#ffffff0b;border:1px solid #ffffff18;box-shadow:none;border-radius:12px;padding:3px;gap:2px}
+.wall-dock .wall-controls button{border-radius:9px;color:#cfc8dc;padding:11px 13px;font-size:12px;line-height:1.1;min-height:38px;font-weight:550;letter-spacing:-.015em}
+.wall-dock .wall-filters button[aria-pressed=true],.wall-dock .wall-filters button[aria-pressed=true]:hover{background:linear-gradient(135deg,#f3c6e6,#b9abfa);color:#231a34;font-weight:680;box-shadow:0 2px 5px #0003}
+.wall-dock .wall-controls button:hover{background:#ffffff15;color:#fff}
+.wall-dock .wall-controls button:focus-visible{outline:2px solid #f3bfed;outline-offset:2px}
+.wall-dock .wall-zoom button{padding-inline:9px;min-width:32px;color:#f5f1fa}
+.wall-dock .wall-zoom button[data-wall-reset]{font-variant-numeric:tabular-nums;min-width:52px}
+@media(max-width:980px){.wall-dock{gap:14px}.wall-dock .wall-info p{font-size:9px}.wall-dock .wall-controls{gap:8px}.wall-dock .wall-controls button{padding-inline:9px}}
+@media(max-width:760px){
+ .wall-bottom-fade{height:190px;backdrop-filter:blur(7px)}
+ .wall-dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:none;display:grid;grid-template-columns:1fr;gap:9px;padding:11px;border-radius:17px}
+ .wall-dock .wall-info{gap:8px;padding-right:111px}
+ .wall-info-mark{width:31px;height:31px;font-size:17px;border-radius:9px}
+ .wall-dock .wall-info h1{font-size:15px!important}.wall-dock .wall-info p{font-size:9px;white-space:normal}
+ .wall-dock .wall-controls{display:block}
+ .wall-dock .wall-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%;padding:3px}
+ .wall-dock .wall-filters button{font-size:10px;min-height:36px;padding:7px 3px}
+ .wall-dock .wall-zoom{position:absolute;top:10px;right:10px;padding:2px}
+ .wall-dock .wall-zoom button{font-size:11px;padding:5px 6px;min-height:31px;min-width:25px}
+ .wall-dock .wall-zoom button[data-wall-reset]{min-width:43px}
+}
+
+.wall-card .wall-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:0;background:transparent;border-radius:inherit}
+.wall-card.has-motion .wall-motion{opacity:1}
+.wall-preview video{display:block;width:auto;height:auto;max-width:min(82vw,1100px);max-height:80dvh;object-fit:contain;border-radius:6px;margin:auto}
+.wall-preview [hidden]{display:none!important}
+@media(max-width:760px){.wall-preview video{max-width:calc(100vw - 24px);max-height:78dvh}}
+.wall-compose-open{position:fixed;top:83px;right:70px;z-index:31;height:40px;padding:0 13px;border:1px solid #e7e4ed;border-radius:999px;background:#fff;color:#242433;box-shadow:0 3px 12px #15152512;font:550 12px/1 var(--sans);cursor:pointer}
+.wall-compose-open:hover{background:#f4f1ff}
+.wall-footer-drawer{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;padding:0;border:0;border-radius:18px 18px 0 0;margin:0;overflow:auto;background:#f7f7fa;box-shadow:0 -15px 60px #15152534}
+.wall-footer-drawer::backdrop{background:#17172080;backdrop-filter:blur(5px)}
+.wall-footer-close{position:sticky;left:calc(100% - 46px);top:8px;z-index:20;width:38px;height:38px;border:0;background:#e9e7f2;border-radius:50%;font-size:24px;line-height:1;color:#282533;cursor:pointer}
+.wall-footer-drawer .typing-footer{padding-top:8px}
+@media(max-width:760px){.wall-compose-open{top:77px;right:58px;height:34px;font-size:11px}.wall-footer-drawer{max-height:94dvh}}
+@media(max-width:760px){.wall-dock .wall-filters{max-width:calc(100vw - 30px);overflow-x:auto;scrollbar-width:none}.wall-dock .wall-filters button{flex:none;font-size:10px;padding:9px 8px}.wall-dock .wall-info p{white-space:normal}}
+
+/* Ayo's blue-and-pink glass palette, shared with the homepage CTA treatment. */
+.wall-dock{border-color:#8c9cff5c;background:radial-gradient(ellipse at 0 0,#586fdf30,transparent 56%),radial-gradient(ellipse at 100% 100%,#ef75c932,transparent 52%),#171b32f0;box-shadow:0 12px 44px #171c454d,inset 0 1px #c3caff2b}
+.wall-info-mark{background:linear-gradient(145deg,#a0b6ff 0%,#8295ff 45%,#f6a7d9 100%);color:#171b32;box-shadow:inset 0 1px 1px #fff9,0 3px 12px #7386ff36}
+.wall-dock .wall-info h1 span{color:#ff9acf}
+.wall-dock .wall-info p{color:#d4d9f2}
+.wall-dock .wall-filters,.wall-dock .wall-zoom{background:#a4b1ff0d;border-color:#b2baff29}
+.wall-dock .wall-controls button{color:#d5dcff}
+.wall-dock .wall-filters button[aria-pressed=true],.wall-dock .wall-filters button[aria-pressed=true]:hover{background:linear-gradient(180deg,#7995fa 0%,#5c76ed 42%,#3653d8 100%);color:#fff;font-weight:680;box-shadow:inset 0 1px 1px #ffffff9c,inset 0 -1px 2px #2c4598aa,0 3px 9px #4c61d64a}
+.wall-dock .wall-controls button:hover{background:#a3b2ff24;color:#fff}
+.wall-dock .wall-zoom button{color:#eef0ff}
+.wall-dock .wall-controls button:focus-visible{outline-color:#ffa5d7}
+
+/* The seventh filter stays fully visible on compact desktop and mobile docks. */
+@media(min-width:761px) and (max-width:1130px){.wall-dock{gap:10px}.wall-dock .wall-info p{display:none}.wall-dock .wall-controls{gap:6px}.wall-dock .wall-controls button{padding-inline:7px;font-size:11px}}
+@media(max-width:760px){.wall-dock .wall-filters{grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;max-width:100%}.wall-dock .wall-filters button{padding:7px 3px;font-size:10px;white-space:normal;min-width:0}}

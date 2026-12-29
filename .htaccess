@@ -37,3 +37,11 @@ RewriteCond %{THE_REQUEST} \s/+life/(?:index\.php)?(?:[?\s]) [NC]
 RewriteRule ^life/(?:index\.php)?$ / [R=308,L]
 RewriteCond %{HTTP_HOST} ^life\.ayodsgn\.com$ [NC]
 RewriteRule ^$ life/index.php [L]
+
+# Portfolio redirects (apex and www only; other applications untouched).
+RewriteCond %{HTTP_HOST} ^(?:www\.)?ayodsgn\.com$ [NC]
+RewriteRule ^services(?:/index\.html)?/?$ /#services [R=302,L,NE]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?ayodsgn\.com$ [NC]
+RewriteRule ^blog(?:/index\.html)?/?$ /writing/ [R=302,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?ayodsgn\.com$ [NC]
+RewriteRule ^projects/(?:bitsznn|caladium-foundation)(?:/index\.html)?/?$ /work/ [R=302,L]
